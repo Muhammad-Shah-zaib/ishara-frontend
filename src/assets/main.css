@@ -223,6 +223,10 @@
   .btn:hover {
     opacity: 0.8;
   }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
   .btn-sm {
     min-height: 44px;
     padding-inline: 18px;

@@ -27,6 +27,12 @@ describe('router', () => {
     expect(router.currentRoute.value.name).toBe('login')
   })
 
+  it('serves the email verification page at /verify-email', async () => {
+    await router.push('/verify-email?token=abc')
+
+    expect(router.currentRoute.value.name).toBe('verify-email')
+  })
+
   it('falls back to the not-found page for unknown paths', async () => {
     await router.push('/does-not-exist')
 

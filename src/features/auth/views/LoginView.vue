@@ -1,12 +1,43 @@
 <script setup lang="ts">
-import { RouterLink, useRouter } from 'vue-router'
+import { ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ApiError } from '@/core/api/client'
+import { useSessionStore } from '@/core/stores/sessionStore'
+import FormNotice from '../components/FormNotice.vue'
 import LoginForm from '../components/LoginForm.vue'
 import WelcomeCharacter from '../components/WelcomeCharacter.vue'
+import { resendVerification } from '../services/authService'
 
 const router = useRouter()
+const route = useRoute()
+const session = useSessionStore()
 
-// TODO: wire to the auth service/store once the backend login endpoint is available.
-function onSubmit() {}
+const pending = ref(false)
+const error = ref<ApiError | null>(null)
+const lastEmail = ref('')
+const resent = ref(false)
+
+async function onSubmit(credentials: { email: string; password: string }) {
+  pending.value = true
+  error.value = null
+  resent.value = false
+  lastEmail.value = credentials.email
+  try {
+    await session.login(credentials.email, credentials.password)
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/translate'
+    router.push(redirect.startsWith('/') ? redirect : '/translate')
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e
+    error.value = e
+  } finally {
+    pending.value = false
+  }
+}
+
+async function onResend() {
+  await resendVerification(lastEmail.value).catch(() => undefined)
+  resent.value = true
+}
 
 function onGuest() {
   router.push('/home')
@@ -20,11 +51,21 @@ function onGuest() {
     </div>
     <h1 class="text-page-title">Welcome back.</h1>
 
-    <LoginForm @submit="onSubmit" @guest="onGuest" />
+    <FormNotice v-if="resent" tone="info">
+      If your account exists and isn't verified, a new verification link is on its way.
+    </FormNotice>
+    <FormNotice v-else-if="error?.code === 'email_not_verified'" tone="error">
+      Verify your email before logging in. Check your inbox for the link.
+      <button type="button" class="link mt-1 block cursor-pointer underline" @click="onResend">
+        Send a new link
+      </button>
+    </FormNotice>
+    <FormNotice v-else-if="error" tone="error">{{ error.message }}</FormNotice>
+
+    <LoginForm :pending="pending" @submit="onSubmit" @guest="onGuest" />
 
     <p class="text-small text-ink-muted sm:text-body">
-      New here?
-      <RouterLink to="/signup" class="link underline">Create an account</RouterLink>
+      Need an account? Ask your administrator to create one.
     </p>
   </div>
 </template>

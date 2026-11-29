@@ -27,6 +27,9 @@ Globally shared pieces that do not belong to a specific feature.
 - **`core/pages/`**: Global pages (e.g., `NotFound`).
 - **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout.
 - **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
+- **`core/api/client.ts`**: `apiRequest()`, the fetch wrapper for the backend (`VITE_API_URL`). It sends the auth cookies (`credentials: 'include'`), refreshes once and retries on a 401, and throws `ApiError` with the backend's `code` and `message`.
+- **`core/stores/sessionStore.ts`**: who is logged in (`user`, `isAuthenticated`, `isAdmin`, `init`, `login`, `logout`). `main.ts` calls `init()` at startup. It lives in `core` because the header, the auth pages and later translate all need it.
+- **`core/types/`**: shapes returned by the API (`User`).
 
 #### Layouts
 
@@ -59,16 +62,19 @@ Tests live in a `__tests__/` folder next to the code they cover (see [testing.md
 
 ```
 features/auth/
-├── routes.ts
-├── views/LoginView.vue
+├── routes.ts                       # /login, /verify-email
+├── views/
+│   ├── LoginView.vue               # calls sessionStore.login, shows API errors, resend link
+│   └── VerifyEmailView.vue         # opened from the email link: /verify-email?token=...
 ├── components/
-│   ├── LoginForm.vue
-│   ├── WelcomeCharacter.vue
-│   └── __tests__/LoginForm.spec.ts
-└── composables/
-    ├── useLoginForm.ts
-    └── __tests__/useLoginForm.spec.ts
+│   ├── LoginForm.vue               # `pending` prop disables submit
+│   ├── FormNotice.vue              # error / info message above a form
+│   └── WelcomeCharacter.vue
+├── composables/useLoginForm.ts
+└── services/authService.ts         # verifyEmail, resendVerification
 ```
+
+Accounts are created by an admin (public sign-up is off in the backend), so there is no sign-up page; the login page says to ask an administrator.
 
 #### Example: Home
 

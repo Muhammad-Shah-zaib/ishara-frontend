@@ -3,6 +3,8 @@ import { Icon } from '@iconify/vue'
 import { RouterLink } from 'vue-router'
 import { useLoginForm } from '../composables/useLoginForm'
 
+const props = defineProps<{ pending?: boolean }>()
+
 const emit = defineEmits<{
   submit: [credentials: { email: string; password: string }]
   guest: []
@@ -11,7 +13,7 @@ const emit = defineEmits<{
 const { form, errors, submitted, showPassword, togglePassword, validate } = useLoginForm()
 
 function onSubmit() {
-  if (validate()) emit('submit', { ...form })
+  if (!props.pending && validate()) emit('submit', { ...form })
 }
 </script>
 
@@ -64,7 +66,9 @@ function onSubmit() {
       </p>
     </div>
 
-    <button type="submit" class="btn btn-primary w-full !min-h-[46px]">Log in</button>
+    <button type="submit" class="btn btn-primary w-full !min-h-[46px]" :disabled="props.pending">
+      {{ props.pending ? 'Logging in…' : 'Log in' }}
+    </button>
 
     <div class="my-4 flex items-center gap-4 text-small text-ink-muted" role="separator">
       <span class="h-px flex-1 bg-outline"></span>

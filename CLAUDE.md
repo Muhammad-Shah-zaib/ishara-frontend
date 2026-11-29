@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Ishara is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, translate (camera capture and the model connection are still to be added to translate; it runs on placeholder data). The backend lives elsewhere. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
+Ishara is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, translate (camera capture and the model connection are still to be added to translate; it runs on placeholder data). The backend is `../ishara-backend` (FastAPI); the frontend talks to it through `core/api/client.ts` with httpOnly auth cookies. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
 
 ## Commands
 

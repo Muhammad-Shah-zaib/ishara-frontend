@@ -6,4 +6,10 @@ export const authRoutes: RouteRecordRaw[] = [
     name: 'login',
     component: () => import('./views/LoginView.vue'),
   },
+  {
+    // The link in the verification email points here.
+    path: 'verify-email',
+    name: 'verify-email',
+    component: () => import('./views/VerifyEmailView.vue'),
+  },
 ]

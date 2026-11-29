@@ -1,7 +1,16 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import AppLogo from '@/core/components/AppLogo.vue'
 import { NAV_LINKS } from '@/core/constants/navigation'
+import { useSessionStore } from '@/core/stores/sessionStore'
+
+const session = useSessionStore()
+const router = useRouter()
+
+async function onLogout() {
+  await session.logout()
+  router.push('/home')
+}
 </script>
 
 <template>
@@ -22,6 +31,10 @@ import { NAV_LINKS } from '@/core/constants/navigation'
       </RouterLink>
     </nav>
 
-    <RouterLink to="/login" class="btn btn-tertiary btn-sm ml-auto">Log in</RouterLink>
+    <div v-if="session.user" class="ml-auto flex items-center gap-3">
+      <span class="text-small text-ink-muted">{{ session.user.profile.display_name }}</span>
+      <button type="button" class="btn btn-tertiary btn-sm" @click="onLogout">Log out</button>
+    </div>
+    <RouterLink v-else to="/login" class="btn btn-tertiary btn-sm ml-auto">Log in</RouterLink>
   </header>
 </template>

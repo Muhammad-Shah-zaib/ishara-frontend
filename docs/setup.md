@@ -14,8 +14,9 @@ npm run test:run   # unit and component tests
 
 ## Configuration
 
-- **`vite.config.ts`**: Vue and Tailwind plugins, and the `@` alias pointing to `src/`.
-- **`vitest.config.ts`**: extends the Vite config; runs tests in `jsdom`.
+- **`vite.config.ts`**: Vue and Tailwind plugins, the `@` alias pointing to `src/`, and the dev/preview port. The port comes from `PORT` in `.env` (default `3000`, copy `.env.example`); `strictPort` makes Vite fail instead of silently picking another port.
+- **`.env`** (copy `.env.example`): `PORT` (dev server, default 3000) and `VITE_API_URL` (the backend, default `http://localhost:3500`). Restart `npm run dev` after changing it. The backend is `../ishara-backend`; its `FRONTEND_URL` must match this app's origin, or CORS and the origin check refuse the requests.
+- **`vitest.config.ts`**: extends the Vite config (calls it, since it is a function); runs tests in `jsdom`.
 - **`tsconfig.app.json`**: strict app config, including the `@/*` path alias.
 
 ## Styling
