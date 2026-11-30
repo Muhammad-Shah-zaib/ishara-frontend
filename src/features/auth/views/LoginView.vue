@@ -24,14 +24,20 @@ async function onSubmit(credentials: { email: string; password: string }) {
   lastEmail.value = credentials.email
   try {
     await session.login(credentials.email, credentials.password)
-    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/translate'
-    router.push(redirect.startsWith('/') ? redirect : '/translate')
+    router.push(safeRedirect(route.query.redirect))
   } catch (e) {
     if (!(e instanceof ApiError)) throw e
     error.value = e
   } finally {
     pending.value = false
   }
+}
+
+/** Only same-site paths: `/x` is fine, `//evil.com` and `https://...` are not. */
+function safeRedirect(redirect: unknown): string {
+  return typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
+    ? redirect
+    : '/translate'
 }
 
 async function onResend() {

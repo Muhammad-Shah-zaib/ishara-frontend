@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { ApiError, apiRequest } from '@/core/api/client'
 import type { User } from '@/core/types/user'
 
-/** Who is logged in. Shared by the header, the auth pages and (later) the translate page. */
+/** Who is logged in. Shared by the header, the auth pages and the router guard. */
 export const useSessionStore = defineStore('session', () => {
   const user = ref<User | null>(null)
   /** True once the first `/auth/me` check has finished, so the UI doesn't flash "Log in". */
@@ -12,8 +12,16 @@ export const useSessionStore = defineStore('session', () => {
   const isAuthenticated = computed(() => user.value !== null)
   const isAdmin = computed(() => user.value?.role === 'admin')
 
-  /** Restores the session from the cookies, if they are still valid. */
-  async function init() {
+  // Shared, so main.ts and the router guard trigger a single `/auth/me` check.
+  let restoring: Promise<void> | null = null
+
+  /** Restores the session from the cookies, if they are still valid. Safe to call more than once. */
+  function init(): Promise<void> {
+    restoring ??= restore()
+    return restoring
+  }
+
+  async function restore() {
     try {
       user.value = await apiRequest<User>('/auth/me')
     } catch (error) {

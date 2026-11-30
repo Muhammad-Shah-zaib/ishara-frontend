@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Ishara is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, translate (camera capture and the model connection are still to be added to translate; it runs on placeholder data). The backend is `../ishara-backend` (FastAPI); the frontend talks to it through `core/api/client.ts` with httpOnly auth cookies. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
+Ishara is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, settings, translate (camera capture and the model connection are still to be added to translate; it runs on placeholder data). The backend is `../ishara-backend` (FastAPI); the frontend talks to it through `core/api/client.ts` with httpOnly auth cookies. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
 
 ## Commands
 
@@ -11,6 +11,7 @@ npm run dev                                  # dev server (add -- --host to reac
 npm run build                                # vue-tsc -b && vite build (this is the type check)
 npm run test:run                             # all tests, once
 npm run test                                 # watch mode
+npm run verify                               # tests + type check + build, before pushing
 npx vitest run src/features/auth             # one folder
 npx vitest run -t "emits guest"              # one test by name
 ```
@@ -20,7 +21,8 @@ There is no linter configured.
 ## Architecture
 
 - `src/core/` holds global pieces: layouts, shared components, pages, the router, constants. `src/features/<name>/` holds modules, each with its own `views`, `components`, `composables`, `stores`, `services` and `routes.ts`. Only create the subfolders a feature uses. Full rules are in `docs/folder-structure.md`.
-- **Layout wiring:** features never import layouts. `core/router/index.ts` nests each feature's exported `routes.ts` under a layout (for example `{ path: '/', component: SecondaryLayout, children: authRoutes }`), and the layout renders the page through `<RouterView />`. `SecondaryLayout` is for account pages (wordmark-only header, slim footer). `PrimaryLayout` is for content pages (home, and later translate and about) with a navigation header and a full footer. `/` redirects to `/home`.
+- **Layout wiring:** features never import layouts. `core/router/index.ts` nests each feature's exported `routes.ts` under a layout (for example `{ path: '/', component: SecondaryLayout, children: authRoutes }`), and the layout renders the page through `<RouterView />`. `SecondaryLayout` is for account pages (wordmark-only header, slim footer). `PrimaryLayout` is for content pages (home, translate, about) with a header (logo, then Log in or Translate + user menu) and a full footer (About us lives there). `/` redirects to `/home`.
+- **Auth guard:** `core/router/guards.ts` runs before every navigation. Mark a route `meta: { requiresAuth: true }` to require login (guests go to `/login?redirect=...`) or `meta: { guestOnly: true }` to keep logged-in users out.
 - `core` must not import from a feature, except `core/router`, which registers feature routes. Features should not import each other. Shared code moves to `core`.
 - Use the `@/` alias (→ `src/`) for cross-folder imports and relative imports inside a feature.
 

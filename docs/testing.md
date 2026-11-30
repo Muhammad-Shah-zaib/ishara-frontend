@@ -6,6 +6,7 @@ Stack: **Vitest** + **@vue/test-utils** + **jsdom** (+ `@pinia/testing` for stor
 npm run test           # watch mode
 npm run test:run       # single run (use before committing / in CI)
 npm run test:coverage  # single run with coverage
+npm run verify         # tests + type check + build: run this before pushing
 ```
 
 ## Where tests live
@@ -35,6 +36,8 @@ Expectation: every composable and store gets a spec, and so does every shared co
 - Import `describe`, `it`, `expect` from `vitest` (no globals).
 - Test behaviour (what the user sees or what is emitted), not implementation details.
 - Stub `RouterLink` with `RouterLinkStub` when a component does not need a real router.
+- Components that use `<Teleport>` (`ConfirmDialog`, `UserMenu`) are mounted with `stubs: { teleport: true }` so the dialog renders inline.
+- `router.spec.ts` uses the real router, so it mocks `apiRequest` and sets a fresh Pinia per test (each test gets a new session check).
 - Mock API calls and services; tests never hit the real backend.
 - For stores use a real `createPinia()` (or `setActivePinia(createPinia())`). If you need stubbed actions, `createTestingPinia({ createSpy: vi.fn })` from `@pinia/testing` (the `createSpy` option is required).
 

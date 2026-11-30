@@ -22,13 +22,15 @@ src/
 
 Globally shared pieces that do not belong to a specific feature.
 
-- **`core/components/`**: Reusable UI components (e.g., `AppLogo`, `PrimaryHeader`, `SignVideo`, `PipelineSteps`).
+- **`core/components/`**: Reusable UI components (e.g., `AppLogo`, `PrimaryHeader`, `UserMenu`, `ConfirmDialog`, `SignVideo`, `PipelineSteps`).
+  - `ConfirmDialog`: modal yes/no prompt (`open`, `title`, `message`, `confirmLabel`, `pending`; emits `confirm` / `cancel`). Focus moves to Cancel and is kept inside; Escape and the backdrop cancel. Use it for anything destructive.
+  - `UserMenu`: the logged-in user's button in the header; its dropdown shows the email, **Settings** (`/settings`) and Log out (arrow keys move between them); Log out asks for confirmation through `ConfirmDialog`.
 - **`core/layouts/`**: Layouts that wrap pages (see below).
 - **`core/pages/`**: Global pages (e.g., `NotFound`).
-- **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout.
-- **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
+- **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout. `guards.ts` holds `authGuard` (run before every navigation): it waits for the first session check, sends guests away from routes with `meta: { requiresAuth: true }` (translate) to `/login?redirect=<path>`, and sends logged-in users away from `meta: { guestOnly: true }` routes (login) to `/translate`.
+- **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `FOOTER_LINKS` in `navigation.ts`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
 - **`core/api/client.ts`**: `apiRequest()`, the fetch wrapper for the backend (`VITE_API_URL`). It sends the auth cookies (`credentials: 'include'`), refreshes once and retries on a 401, and throws `ApiError` with the backend's `code` and `message`.
-- **`core/stores/sessionStore.ts`**: who is logged in (`user`, `isAuthenticated`, `isAdmin`, `init`, `login`, `logout`). `main.ts` calls `init()` at startup. It lives in `core` because the header, the auth pages and later translate all need it.
+- **`core/stores/sessionStore.ts`**: who is logged in (`user`, `isAuthenticated`, `isAdmin`, `init`, `login`, `logout`). `main.ts` calls `init()` at startup and the router guard awaits it; `init()` only asks the server once. It lives in `core` because the header, the auth pages and later translate all need it.
 - **`core/types/`**: shapes returned by the API (`User`).
 
 #### Layouts
@@ -36,7 +38,9 @@ Globally shared pieces that do not belong to a specific feature.
 | Layout | Used by | Contents |
 |---|---|---|
 | `SecondaryLayout` | Account pages (log in, sign up, ...) | Wordmark-only header, centred content, slim green footer. No navigation. |
-| `PrimaryLayout` | Content pages (home, translate, about) | `PrimaryHeader` (nav and Log in) and `PrimaryFooter` (green, links). |
+| `PrimaryLayout` | Content pages (home, translate, about) | `PrimaryHeader` and `PrimaryFooter` (green, links). |
+
+Navigation: the logo (header and footer) is the way home; there is no Home link. The header is three columns: logo, **Translate** centred (logged-in users only), then **Log in** (guests) or the `UserMenu` on the right. **About us** is only in the footer, next to Log in (guest) or Translate (logged in).
 
 A layout renders its page through `<RouterView />` (or a slot). Features never import a layout themselves; the router assigns it by nesting the feature's routes:
 
@@ -46,7 +50,7 @@ A layout renders its page through `<RouterView />` (or a slot). Features never i
 
 ### 3. `features/`
 
-This directory holds the modules of the application. Currently: `auth`, `home`, `translate`, `about`. Camera capture and the model connection will be added inside `translate`. New features are added here as the app grows.
+This directory holds the modules of the application. Currently: `auth`, `home`, `translate`, `about`, `settings`. Camera capture and the model connection will be added inside `translate`. New features are added here as the app grows.
 
 Each feature folder contains only what it needs:
 - **`views/`**: Feature pages (routed).
@@ -62,7 +66,7 @@ Tests live in a `__tests__/` folder next to the code they cover (see [testing.md
 
 ```
 features/auth/
-├── routes.ts                       # /login, /verify-email
+├── routes.ts                       # /login (guestOnly), /verify-email
 ├── views/
 │   ├── LoginView.vue               # calls sessionStore.login, shows API errors, resend link
 │   └── VerifyEmailView.vue         # opened from the email link: /verify-email?token=...
@@ -113,13 +117,17 @@ features/about/
 
 Sections alternate between the `surface` and `surface-card` backgrounds. The Problem section follows its own notes: one tinted panel, no divider lines, and an auto-fit grid of equal-height boxes. Page-specific type styles (`text-box-title`, `text-gap-word`, `text-stat-title`, `text-stat-giant`) are defined in `assets/main.css`.
 
+#### Example: Settings
+
+Opened from the user menu (`/settings`, `requiresAuth`, under `PrimaryLayout`). For now `views/SettingsView.vue` shows the account (name, email, role) from the session store; editable settings come when the backend has endpoints for them.
+
 #### Example: Translate
 
 The page where a user signs to the camera and reads live subtitles (`/translate`, under `PrimaryLayout`). It is split into small presentational components; the view owns the state and wires them together.
 
 ```
 features/translate/
-├── routes.ts                        # /translate
+├── routes.ts                        # /translate (requiresAuth: guests go to /login)
 ├── views/TranslateView.vue          # composes everything, owns session + caption size
 ├── components/
 │   ├── TranslateIntro.vue           # title, subtitle, ModelStatus

@@ -45,6 +45,17 @@ describe('sessionStore', () => {
     expect(session.user).toBeNull()
   })
 
+  it('asks the server only once, however many times init is called', async () => {
+    request.mockResolvedValueOnce(admin)
+    const session = useSessionStore()
+
+    await Promise.all([session.init(), session.init()])
+    await session.init()
+
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(request).toHaveBeenCalledWith('/auth/me')
+  })
+
   it('stores the user after logging in', async () => {
     request.mockResolvedValueOnce(admin)
     const session = useSessionStore()

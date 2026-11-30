@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppLogo from '@/core/components/AppLogo.vue'
 import { APP_TAGLINE } from '@/core/constants/app'
-import { NAV_LINKS } from '@/core/constants/navigation'
+import { FOOTER_LINKS } from '@/core/constants/navigation'
+import { useSessionStore } from '@/core/stores/sessionStore'
 
-const links = [...NAV_LINKS, { label: 'Log in', to: '/login' }]
+const session = useSessionStore()
+
+const links = computed(() => [
+  ...FOOTER_LINKS,
+  session.isAuthenticated ? { label: 'Translate', to: '/translate' } : { label: 'Log in', to: '/login' },
+])
 </script>
 
 <template>
@@ -13,7 +20,9 @@ const links = [...NAV_LINKS, { label: 'Log in', to: '/login' }]
       class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="flex flex-col gap-2">
-        <AppLogo on-primary />
+        <RouterLink to="/home" aria-label="ishara home" class="self-start">
+          <AppLogo on-primary />
+        </RouterLink>
         <p class="text-small text-footer-text">{{ APP_TAGLINE }}</p>
       </div>
       <nav aria-label="Footer" class="flex gap-6">

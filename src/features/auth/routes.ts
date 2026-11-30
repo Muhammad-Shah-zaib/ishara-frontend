@@ -4,6 +4,7 @@ export const authRoutes: RouteRecordRaw[] = [
   {
     path: 'login',
     name: 'login',
+    meta: { guestOnly: true },
     component: () => import('./views/LoginView.vue'),
   },
   {

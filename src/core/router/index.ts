@@ -1,9 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import PrimaryLayout from '@/core/layouts/PrimaryLayout.vue'
 import SecondaryLayout from '@/core/layouts/SecondaryLayout.vue'
+import { authGuard } from '@/core/router/guards'
 import { aboutRoutes } from '@/features/about/routes'
 import { authRoutes } from '@/features/auth/routes'
 import { homeRoutes } from '@/features/home/routes'
+import { settingsRoutes } from '@/features/settings/routes'
 import { translateRoutes } from '@/features/translate/routes'
 
 const router = createRouter({
@@ -14,7 +16,7 @@ const router = createRouter({
       // Content pages share the primary layout (navigation header, full footer).
       path: '/',
       component: PrimaryLayout,
-      children: [...homeRoutes, ...translateRoutes, ...aboutRoutes],
+      children: [...homeRoutes, ...translateRoutes, ...aboutRoutes, ...settingsRoutes],
     },
     {
       // Account pages share the secondary layout (wordmark header, slim footer).
@@ -29,5 +31,7 @@ const router = createRouter({
     },
   ],
 })
+
+router.beforeEach(authGuard)
 
 export default router
