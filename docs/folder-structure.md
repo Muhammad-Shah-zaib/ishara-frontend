@@ -30,6 +30,7 @@ Globally shared pieces that do not belong to a specific feature.
 - **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout. `guards.ts` holds `authGuard` (run before every navigation): it waits for the first session check, sends guests away from routes with `meta: { requiresAuth: true }` (translate) to `/login?redirect=<path>`, and sends logged-in users away from `meta: { guestOnly: true }` routes (login) to `/translate`.
 - **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `FOOTER_LINKS` in `navigation.ts`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
 - **`core/api/client.ts`**: `apiRequest()`, the fetch wrapper for the backend (`VITE_API_URL`). It sends the auth cookies (`credentials: 'include'`), refreshes once and retries on a 401, and throws `ApiError` with the backend's `code` and `message`.
+- **`core/utils/logger.ts`**: `createLogger(scope)`, the only way to log. Prints `[scope] ...` only when `VITE_ENABLE_LOGS=true`; use it instead of `console.*`.
 - **`core/stores/sessionStore.ts`**: who is logged in (`user`, `isAuthenticated`, `isAdmin`, `init`, `login`, `logout`). `main.ts` calls `init()` at startup and the router guard awaits it; `init()` only asks the server once. It lives in `core` because the header, the auth pages and later translate all need it.
 - **`core/types/`**: shapes returned by the API (`User`).
 

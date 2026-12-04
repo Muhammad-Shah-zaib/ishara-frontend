@@ -12,7 +12,10 @@ function mountPanel() {
     },
   })
   const store = useTranscriptStore()
-  store.loadDemo()
+  store.addSentence('Hello.', 4)
+  store.addSentence('My name is Ali.', 9)
+  store.addSentence('I need to see a doctor.', 15)
+  store.addSentence('I am going to the hospital tomorrow.', 21)
   return { wrapper, store }
 }
 

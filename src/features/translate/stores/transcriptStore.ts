@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { DEMO_CURRENT, DEMO_ENTRIES } from '../constants/demoTranscript'
 import { formatTime } from '../utils/formatTime'
 
 export interface TranscriptEntry {
@@ -18,6 +17,7 @@ export interface CurrentLine {
 export const useTranscriptStore = defineStore('transcript', () => {
   const entries = ref<TranscriptEntry[]>([])
   const current = ref<CurrentLine | null>(null)
+  let nextId = 1
 
   const hasContent = computed(() => entries.value.length > 0 || current.value !== null)
 
@@ -28,9 +28,10 @@ export const useTranscriptStore = defineStore('transcript', () => {
     return lines.join('\n')
   })
 
-  function loadDemo() {
-    entries.value = [...DEMO_ENTRIES]
-    current.value = { ...DEMO_CURRENT }
+  /** A new sentence becomes the current line; the previous one moves into the list. */
+  function addSentence(text: string, time: number) {
+    if (current.value) entries.value.push({ id: nextId++, ...current.value })
+    current.value = { time, text }
   }
 
   function clear() {
@@ -38,5 +39,5 @@ export const useTranscriptStore = defineStore('transcript', () => {
     current.value = null
   }
 
-  return { entries, current, hasContent, asText, loadDemo, clear }
+  return { entries, current, hasContent, asText, addSentence, clear }
 })
