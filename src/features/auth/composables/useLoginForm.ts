@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue'
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const EMAIL_PATTERN =/^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function useLoginForm() {
   const form = reactive({ email: '', password: '' })

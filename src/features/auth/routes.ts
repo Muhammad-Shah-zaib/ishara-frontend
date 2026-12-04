@@ -8,6 +8,12 @@ export const authRoutes: RouteRecordRaw[] = [
     component: () => import('./views/LoginView.vue'),
   },
   {
+    path: 'signup',
+    name: 'signup',
+    meta: { guestOnly: true },
+    component: () => import('./views/SignupView.vue'),
+  },
+  {
     // The link in the verification email points here.
     path: 'verify-email',
     name: 'verify-email',

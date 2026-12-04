@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ApiError } from '@/core/api/client'
 import { useSessionStore } from '@/core/stores/sessionStore'
 import FormNotice from '../components/FormNotice.vue'
@@ -71,7 +71,8 @@ function onGuest() {
     <LoginForm :pending="pending" @submit="onSubmit" @guest="onGuest" />
 
     <p class="text-small text-ink-muted sm:text-body">
-      Need an account? Ask your administrator to create one.
+      Need an account?
+      <RouterLink to="/signup" class="link underline">Sign up</RouterLink>
     </p>
   </div>
 </template>

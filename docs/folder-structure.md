@@ -27,7 +27,7 @@ Globally shared pieces that do not belong to a specific feature.
   - `UserMenu`: the logged-in user's button in the header; its dropdown shows the email, **Settings** (`/settings`) and Log out (arrow keys move between them); Log out asks for confirmation through `ConfirmDialog`.
 - **`core/layouts/`**: Layouts that wrap pages (see below).
 - **`core/pages/`**: Global pages (e.g., `NotFound`).
-- **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout. `guards.ts` holds `authGuard` (run before every navigation): it waits for the first session check, sends guests away from routes with `meta: { requiresAuth: true }` (translate) to `/login?redirect=<path>`, and sends logged-in users away from `meta: { guestOnly: true }` routes (login) to `/translate`.
+- **`core/router/`**: Router instance. Each feature exports its own routes and the router mounts them under the right layout. `guards.ts` holds `authGuard` (run before every navigation): it waits for the first session check, sends guests away from routes with `meta: { requiresAuth: true }` (translate) to `/login?redirect=<path>`, and sends logged-in users away from `meta: { guestOnly: true }` routes (login, signup) to `/translate`.
 - **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `FOOTER_LINKS` in `navigation.ts`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
 - **`core/api/client.ts`**: `apiRequest()`, the fetch wrapper for the backend (`VITE_API_URL`). It sends the auth cookies (`credentials: 'include'`), refreshes once and retries on a 401, and throws `ApiError` with the backend's `code` and `message`.
 - **`core/utils/logger.ts`**: `createLogger(scope)`, the only way to log. Prints `[scope] ...` only when `VITE_ENABLE_LOGS=true`; use it instead of `console.*`.
@@ -67,19 +67,21 @@ Tests live in a `__tests__/` folder next to the code they cover (see [testing.md
 
 ```
 features/auth/
-├── routes.ts                       # /login (guestOnly), /verify-email
+├── routes.ts                       # /login, /signup (guestOnly), /verify-email
 ├── views/
 │   ├── LoginView.vue               # calls sessionStore.login, shows API errors, resend link
+│   ├── SignupView.vue              # authService.signup, then sessionStore.login
 │   └── VerifyEmailView.vue         # opened from the email link: /verify-email?token=...
 ├── components/
 │   ├── LoginForm.vue               # `pending` prop disables submit
+│   ├── SignupForm.vue              # name, email, password (8+ characters, as the backend requires)
 │   ├── FormNotice.vue              # error / info message above a form
 │   └── WelcomeCharacter.vue
-├── composables/useLoginForm.ts
-└── services/authService.ts         # verifyEmail, resendVerification
+├── composables/                    # useLoginForm.ts, useSignupForm.ts
+└── services/authService.ts         # signup, verifyEmail, resendVerification
 ```
 
-Accounts are created by an admin (public sign-up is off in the backend), so there is no sign-up page; the login page says to ask an administrator.
+Sign-up needs `ALLOW_PUBLIC_SIGNUP=true` in the backend. After creating the account the page logs straight in. If the backend still requires a verified email (`REQUIRE_EMAIL_VERIFICATION=true`), it says to open the emailed link instead.
 
 #### Example: Home
 
