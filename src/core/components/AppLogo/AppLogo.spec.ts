@@ -10,6 +10,14 @@ describe('AppLogo', () => {
     expect(wrapper.text()).toBe('ishara.')
   })
 
+  it('hides the wordmark on phones when compact, keeping the mark', () => {
+    const wrapper = mount(AppLogo, { props: { compact: true } })
+
+    expect(wrapper.find('svg').exists()).toBe(true)
+    expect(wrapper.find('.text-wordmark').classes()).toContain('max-sm:hidden')
+    expect(mount(AppLogo).find('.text-wordmark').classes()).not.toContain('max-sm:hidden')
+  })
+
   it('inverts the mark on the green footer', () => {
     const fill = (onPrimary: boolean) => mount(AppLogo, { props: { onPrimary } }).find('rect').attributes('fill')
 
