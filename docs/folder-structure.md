@@ -16,13 +16,13 @@ src/
 ### 1. `assets/`
 
 - **`public/favicon.svg`**: the "i" mark (olive tile, cream "i", pale-olive dot). Used as the tab icon and drawn again in `core/components/AppLogoMark/AppLogoMark.vue` for the header and footer logo. Change both together.
-- **`assets/main.css`**: the single global stylesheet. It imports Tailwind and Roboto, defines the **Oat & Olive** design tokens (`@theme`), the typography utilities (`text-page-title`, `text-lead`, ...) and the shared component classes (`btn`, `field`, `card`, `link`). All styling must come from these tokens; see `DESIGN/DESIGN.md` at the repo root.
+- **`assets/main.css`**: the single global stylesheet. It imports Tailwind and Roboto, defines the **Oat & Olive** design tokens (`@theme`), the typography utilities (`text-page-title`, `text-lead`, ...) and the shared component classes (`btn`, `field`, `field-error`, `card`, `link`). A `.field` with `aria-invalid="true"` gets a red (`danger`) border, and `field-error` is the red message under it. All styling must come from these tokens; see `DESIGN/DESIGN.md` at the repo root.
 
 ### 2. `core/`
 
 Globally shared pieces that do not belong to a specific feature.
 
-- **`core/components/`**: Reusable UI components (e.g., `AppLogo`, `PrimaryHeader`, `UserMenu`, `ConfirmDialog`, `SignVideo`, `PipelineSteps`).
+- **`core/components/`**: Reusable UI components (e.g., `AppLogo`, `PrimaryHeader`, `UserMenu`, `ConfirmDialog`, `SignVideo`, `PipelineSteps`, `BaseAccordion`, `AppToaster`, `BaseCheckbox`, `BaseDrawer`, `BaseButton`). `BaseButton` (`variant`, `size`, `type`) is a `.btn` that acts `APP_CONFIG.button.clickDelay` ms after the click so its ripple shows; use it where that matters. `BaseDrawer` (`open`, `title`, `@close`) slides in from the left; Escape, the backdrop and its close button close it, and focus stays inside while open. `BaseCheckbox` is a themed checkbox for `v-model`, with its label in the slot. `AppToaster` (mounted once in `App.vue`) shows toasts, placed and timed by `APP_CONFIG.toast` in `core/constants/config.ts` (app-wide settings live there): call `toast.success('...')` or `toast.error('...')` from `vue-sonner` anywhere. `BaseAccordion` takes `items` (`title`, `content`), opens one panel at a time and animates it open and closed.
   - `ConfirmDialog`: modal yes/no prompt (`open`, `title`, `message`, `confirmLabel`, `pending`; emits `confirm` / `cancel`). Focus moves to Cancel and is kept inside; Escape and the backdrop cancel. Use it for anything destructive.
   - `UserMenu`: the logged-in user's button in the header; its dropdown shows the email, **Settings** (`/settings`) and Log out (arrow keys move between them); Log out asks for confirmation through `ConfirmDialog`.
 - **`core/layouts/`**: Layouts that wrap pages (see below).
@@ -31,6 +31,7 @@ Globally shared pieces that do not belong to a specific feature.
 - **`core/constants/`**: Global constants and config variables (e.g., `APP_NAME`, `APP_TAGLINE`, `FOOTER_LINKS` in `navigation.ts`, `DEMO_VIDEO` in `media.ts`, `PIPELINE_STEPS` in `pipeline.ts`).
 - **`core/api/client.ts`**: `apiRequest()`, the fetch wrapper for the backend (`VITE_API_URL`). It sends the auth cookies (`credentials: 'include'`), refreshes once and retries on a 401, and throws `ApiError` with the backend's `code` and `message`.
 - **`core/utils/logger.ts`**: `createLogger(scope)`, the only way to log. Prints `[scope] ...` only when `VITE_ENABLE_LOGS=true`; use it instead of `console.*`.
+- **`core/utils/ripple.ts`**: `installRipple()`, called once in `main.ts`. Adds a click ripple to every `.btn` and `.btn-icon` (styles: `.ripple` in `main.css`), skipped for disabled buttons and reduced motion.
 - **`core/stores/sessionStore.ts`**: who is logged in (`user`, `isAuthenticated`, `isAdmin`, `init`, `login`, `logout`). `main.ts` calls `init()` at startup and the router guard awaits it; `init()` only asks the server once. It lives in `core` because the header, the auth pages and later translate all need it.
 - **`core/types/`**: shapes returned by the API (`User`).
 
@@ -88,12 +89,17 @@ Sign-up needs `ALLOW_PUBLIC_SIGNUP=true` in the backend. After creating the acco
 ```
 features/home/
 ├── routes.ts                 # /home, nested under PrimaryLayout
-├── views/HomeView.vue        # composes the four sections below
+├── constants/homeContent.ts  # copy: tips, FAQs
+├── views/HomeView.vue        # composes the sections below
 └── components/
     ├── HomeHero.vue              # headline, paragraph, CTAs, then HomeDemo
     ├── HomeDemo.vue              # compact portrait clip + "How it works" pipeline beside it
     ├── HomeWhy.vue               # "Our mission": heading left, figure cards right
+    ├── HomeInside.vue            # "Inside Ishara": HandPoseIllustration + dataset, model, app, interpreters, scope
+    ├── HandPoseIllustration.vue  # the hand as connected points (used by HomeInside)
     ├── HomeAudience.vue          # "Who it's for": three cards
+    ├── HomeTips.vue              # "Before you start": three tips with icons
+    ├── HomeFaq.vue               # #faq: the questions in a BaseAccordion (the footer links here)
     └── HomeCta.vue               # "Ready to try it?" band
 ```
 
@@ -101,19 +107,18 @@ features/home/
 
 #### Example: About
 
-The "About us" page (`/about`, under `PrimaryLayout`). Each section is its own component, so a section can change without touching the others. Page copy lives in `constants/aboutContent.ts`, and the project parts shared with Home live in `core/constants/project.ts`.
+The "About us" page (`/about`, under `PrimaryLayout`) is about the people behind Ishara; how the model works lives on Home (`HomeInside`). Each section is its own component, so a section can change without touching the others. Page copy lives in `constants/aboutContent.ts`.
 
 ```
 features/about/
 ├── routes.ts                       # /about
 ├── views/AboutView.vue             # stacks the sections in order
-├── constants/aboutContent.ts       # copy: community points, team
+├── data/team.json                  # the people on the page, in display order (supervisor first)
+├── constants/aboutContent.ts       # copy: typed TEAM from data/team.json, acknowledgements
 └── components/
-    ├── AboutHero.vue               # headline + HandPoseIllustration
-    │   └── HandPoseIllustration.vue
-    ├── AboutBuilding.vue           # 01 · What we're building (dataset, model, app) + scope note
-    ├── AboutCommunity.vue          # 02 · Built with interpreters
-    ├── AboutTeam.vue               # 03 · The team (three cards with initials)
+    ├── AboutHero.vue               # "The people behind Ishara.": who we are and why, AboutTeam on the right
+    ├── AboutTeam.vue               # stacked cards in team.json order; the supervisor's in the primary colour
+    ├── AboutThanks.vue             # "Acknowledgements": four cards in two rows of two
     └── AboutCta.vue                # "See it for yourself." band
 ```
 
@@ -121,7 +126,19 @@ Sections alternate between the `surface` and `surface-card` backgrounds. Page-sp
 
 #### Example: Settings
 
-Opened from the user menu (`/settings`, `requiresAuth`, under `PrimaryLayout`). For now `views/SettingsView.vue` shows the account (name, email, role) from the session store; editable settings come when the backend has endpoints for them.
+Opened from the user menu (`/settings`, `requiresAuth`, under `PrimaryLayout`). A sidebar on the left picks the section; on phones it moves into a `BaseDrawer` opened by the menu button next to the title. Each section has its own path, `/settings/account` and `/settings/password` (`/settings` redirects to the first), so the back button steps between them.
+
+```
+features/settings/
+├── routes.ts
+├── constants/sections.ts           # the sidebar sections
+├── services/settingsService.ts     # updateName (PATCH /users/me), changePassword (POST /users/me/password)
+├── views/SettingsView.vue          # "Settings" title, SettingsNav, then the active section
+└── components/
+    ├── SettingsNav.vue             # the section list (sidebar, and the drawer on phones)
+    ├── AccountDetails.vue          # name (pencil to edit), email; role only for admins; toast on save
+    └── ChangePasswordForm.vue      # current, new, confirm; one "Show passwords" checkbox; on success: toast, then back to account details
+```
 
 #### Example: Translate
 
