@@ -4,6 +4,6 @@ export const homeRoutes: RouteRecordRaw[] = [
   {
     path: 'home',
     name: 'home',
-    component: () => import('./views/HomeView.vue'),
+    component: () => import('./views/HomeView/HomeView.vue'),
   },
 ]

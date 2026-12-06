@@ -15,7 +15,7 @@ src/
 
 ### 1. `assets/`
 
-- **`public/favicon.svg`**: the "i" mark (olive tile, cream "i", pale-olive dot). Used as the tab icon and drawn again in `core/components/AppLogoMark.vue` for the header and footer logo. Change both together.
+- **`public/favicon.svg`**: the "i" mark (olive tile, cream "i", pale-olive dot). Used as the tab icon and drawn again in `core/components/AppLogoMark/AppLogoMark.vue` for the header and footer logo. Change both together.
 - **`assets/main.css`**: the single global stylesheet. It imports Tailwind and Roboto, defines the **Oat & Olive** design tokens (`@theme`), the typography utilities (`text-page-title`, `text-lead`, ...) and the shared component classes (`btn`, `field`, `card`, `link`). All styling must come from these tokens; see `DESIGN/DESIGN.md` at the repo root.
 
 ### 2. `core/`
@@ -61,7 +61,7 @@ Each feature folder contains only what it needs:
 - **`services/`**: API calls for this feature.
 - **`routes.ts`**: The feature's route records, imported by `core/router`.
 
-Tests live in a `__tests__/` folder next to the code they cover (see [testing.md](./testing.md)).
+Every component, view, layout and page lives in its own folder (`components/LoginForm/LoginForm.vue`) with its spec beside it (`LoginForm.spec.ts`). Stores, composables, utils and services keep a `__tests__/` folder. See [testing.md](./testing.md).
 
 #### Example: Auth
 
@@ -88,37 +88,36 @@ Sign-up needs `ALLOW_PUBLIC_SIGNUP=true` in the backend. After creating the acco
 ```
 features/home/
 ├── routes.ts                 # /home, nested under PrimaryLayout
-├── views/HomeView.vue        # composes the three sections below
+├── views/HomeView.vue        # composes the four sections below
 └── components/
     ├── HomeHero.vue              # headline, paragraph, CTAs, then HomeDemo
     ├── HomeDemo.vue              # compact portrait clip + "How it works" pipeline beside it
-    ├── HomeWhy.vue
-    └── HomeBuilt.vue
+    ├── HomeWhy.vue               # "Our mission": heading left, figure cards right
+    ├── HomeAudience.vue          # "Who it's for": three cards
+    └── HomeCta.vue               # "Ready to try it?" band
 ```
+
+(File names in these trees omit each component's own folder: `HomeHero.vue` is `components/HomeHero/HomeHero.vue`, next to `HomeHero.spec.ts`.)
 
 #### Example: About
 
-The long "About us" page (`/about`, under `PrimaryLayout`). Each section of the design is its own component, so a section can change without touching the others. All copy lives in one file.
+The "About us" page (`/about`, under `PrimaryLayout`). Each section is its own component, so a section can change without touching the others. Page copy lives in `constants/aboutContent.ts`, and the project parts shared with Home live in `core/constants/project.ts`.
 
 ```
 features/about/
 ├── routes.ts                       # /about
 ├── views/AboutView.vue             # stacks the sections in order
-├── constants/aboutContent.ts       # copy: gap words, audiences, goals, steps, community
+├── constants/aboutContent.ts       # copy: community points, team
 └── components/
     ├── AboutHero.vue               # headline + HandPoseIllustration
     │   └── HandPoseIllustration.vue
-    ├── AboutNumbers.vue            # 01 · The gap in numbers
-    │   ├── DotGrid.vue             #   "4 in 100"
-    │   └── DataBars.vue            #   250 h vs almost none
-    ├── AboutProblem.vue            # 02 · The problem (statement, gap words, who it's for)
-    ├── AboutGoals.vue              # 03 · What we're doing
-    ├── AboutHowItWorks.vue         # 04 · How it works
-    ├── AboutCommunity.vue          # 05 · Built with the community
+    ├── AboutBuilding.vue           # 01 · What we're building (dataset, model, app) + scope note
+    ├── AboutCommunity.vue          # 02 · Built with interpreters
+    ├── AboutTeam.vue               # 03 · The team (three cards with initials)
     └── AboutCta.vue                # "See it for yourself." band
 ```
 
-Sections alternate between the `surface` and `surface-card` backgrounds. The Problem section follows its own notes: one tinted panel, no divider lines, and an auto-fit grid of equal-height boxes. Page-specific type styles (`text-box-title`, `text-gap-word`, `text-stat-title`, `text-stat-giant`) are defined in `assets/main.css`.
+Sections alternate between the `surface` and `surface-card` backgrounds. Page-specific type styles (`text-box-title`, `text-item-title`) are defined in `assets/main.css`.
 
 #### Example: Settings
 

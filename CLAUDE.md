@@ -20,6 +20,7 @@ There is no linter configured.
 
 ## Architecture
 
+- **One folder per component:** `Name/Name.vue` + `Name/Name.spec.ts`, imported by the full path (`@/core/components/AppLogo/AppLogo.vue`). Never leave a loose `.vue` file in `components/`, `views/` or `layouts/`.
 - `src/core/` holds global pieces: layouts, shared components, pages, the router, constants. `src/features/<name>/` holds modules, each with its own `views`, `components`, `composables`, `stores`, `services` and `routes.ts`. Only create the subfolders a feature uses. Full rules are in `docs/folder-structure.md`.
 - **Layout wiring:** features never import layouts. `core/router/index.ts` nests each feature's exported `routes.ts` under a layout (for example `{ path: '/', component: SecondaryLayout, children: authRoutes }`), and the layout renders the page through `<RouterView />`. `SecondaryLayout` is for account pages (wordmark-only header, slim footer). `PrimaryLayout` is for content pages (home, translate, about) with a header (logo, then Log in or Translate + user menu) and a full footer (About us lives there). `/` redirects to `/home`.
 - **Auth guard:** `core/router/guards.ts` runs before every navigation. Mark a route `meta: { requiresAuth: true }` to require login (guests go to `/login?redirect=...`) or `meta: { guestOnly: true }` to keep logged-in users out.
@@ -36,7 +37,11 @@ Use only **Material Design Icons (`mdi:`) from Iconify**: `import { Icon } from 
 
 ## Tests
 
-Vitest + @vue/test-utils + jsdom. Tests live in a `__tests__/` folder next to the code, named `<Name>.spec.ts`, and import `describe`/`it`/`expect` from `vitest` (no globals). Stub `RouterLink` with `RouterLinkStub` for components that do not need a real router. Details are in `docs/testing.md`.
+Vitest + @vue/test-utils + jsdom. Every component, view, layout and page lives in its own folder with its spec beside it (`components/LoginForm/LoginForm.vue` and `LoginForm.spec.ts`), and `src/structure.spec.ts` fails if one has no spec. Stores, composables, utils and services keep a `__tests__/` folder next to the code. Specs are named `<Name>.spec.ts`, and import `describe`/`it`/`expect` from `vitest` (no globals). Stub `RouterLink` with `RouterLinkStub` for components that do not need a real router. Details are in `docs/testing.md`.
+
+## Writing
+
+Never use em dashes (—) anywhere: page copy, code comments, docs or commit messages. Use a comma, colon, full stop or brackets instead.
 
 ## Docs
 

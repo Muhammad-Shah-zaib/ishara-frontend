@@ -5,6 +5,6 @@ export const translateRoutes: RouteRecordRaw[] = [
     path: 'translate',
     name: 'translate',
     meta: { requiresAuth: true },
-    component: () => import('./views/TranslateView.vue'),
+    component: () => import('./views/TranslateView/TranslateView.vue'),
   },
 ]

@@ -5,6 +5,6 @@ export const settingsRoutes: RouteRecordRaw[] = [
     path: 'settings',
     name: 'settings',
     meta: { requiresAuth: true },
-    component: () => import('./views/SettingsView.vue'),
+    component: () => import('./views/SettingsView/SettingsView.vue'),
   },
 ]
