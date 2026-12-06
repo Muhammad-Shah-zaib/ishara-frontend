@@ -28,6 +28,7 @@ describe('PrimaryFooter', () => {
   it('offers About us and Log in to a guest', () => {
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
+      ['FAQ', '/home#faq'],
       ['Log in', '/login'],
     ])
   })
@@ -37,6 +38,7 @@ describe('PrimaryFooter', () => {
 
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
+      ['FAQ', '/home#faq'],
       ['Translate', '/translate'],
     ])
   })

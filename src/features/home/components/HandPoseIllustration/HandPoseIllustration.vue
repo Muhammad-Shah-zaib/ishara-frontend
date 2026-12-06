@@ -7,11 +7,11 @@
     aria-label="A hand drawn as connected points"
   >
     <defs>
-      <pattern id="about-hand-dots" width="27" height="27" patternUnits="userSpaceOnUse">
+      <pattern id="home-hand-dots" width="27" height="27" patternUnits="userSpaceOnUse">
         <circle cx="13.5" cy="13.5" r="1.6" fill="currentColor" opacity="0.55" />
       </pattern>
     </defs>
-    <rect width="440" height="485" fill="url(#about-hand-dots)" />
+    <rect width="440" height="485" fill="url(#home-hand-dots)" />
 
     <g class="text-primary" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <!-- thumb, wrist and pinky edge -->

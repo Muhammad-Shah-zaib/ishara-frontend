@@ -1,26 +1,24 @@
 <script setup lang="ts">
-import HandPoseIllustration from '../HandPoseIllustration/HandPoseIllustration.vue'
+import AboutTeam from '../AboutTeam/AboutTeam.vue'
 </script>
 
+<!-- Who we are and why, with the team and supervisor stacked on the right. -->
 <template>
   <section class="container-page py-12 sm:py-20">
-    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
         <p class="text-eyebrow">About us</p>
-        <h1 class="text-section-title mt-6 max-w-[14ch]">Built by students, checked by interpreters.</h1>
-        <p class="mt-8 max-w-[520px] text-lead text-ink-muted">
-          Ishara is our final year project. We're building a translator from Pakistani Sign Language to Urdu,
-          trained on a dataset we recorded and verified with professional interpreters.
+        <h1 class="text-section-title mt-6 max-w-[14ch]">The people behind Ishara.</h1>
+        <p class="mt-8 max-w-[520px] text-lead text-ink">
+          We're a team of three at NUST H-12, Islamabad. Ishara, a translator from Pakistani Sign Language to
+          Urdu, is our final year project.
+        </p>
+        <p class="mt-6 max-w-[520px] text-body text-ink-muted">
+          We're building it so a Deaf person in Pakistan can be understood without waiting for an interpreter.
         </p>
       </div>
 
-      <figure class="mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0">
-        <HandPoseIllustration />
-        <figcaption class="mt-4 text-small text-ink-muted">
-          This is how our model sees you: hands, face and body reduced to points. It reads the motion, not the
-          video.
-        </figcaption>
-      </figure>
+      <AboutTeam />
     </div>
   </section>
 </template>

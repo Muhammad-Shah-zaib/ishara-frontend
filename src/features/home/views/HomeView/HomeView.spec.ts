@@ -35,6 +35,16 @@ describe('HomeView', () => {
     expect(wrapper.findAllComponents(RouterLinkStub).map((link) => link.props('to'))).toContain('/about')
   })
 
+  it('explains what is inside Ishara after the mission', () => {
+    expect(wrapper.find('#why ~ #inside').exists()).toBe(true)
+    expect(wrapper.find('#inside h2').text()).toBe('Our own dataset, our own model.')
+  })
+
+  it('gives tips, then answers questions in the #faq section', () => {
+    expect(wrapper.text()).toContain('Get the best results.')
+    expect(wrapper.find('#faq button[aria-expanded]').exists()).toBe(true)
+  })
+
   it('shows who it is for and ends with a call to try it', () => {
     expect(wrapper.text()).toContain("Who it's for")
     expect(wrapper.text()).toContain('Ready to try it?')
