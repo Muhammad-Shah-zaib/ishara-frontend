@@ -1,4 +1,4 @@
-// The three parts of the project. Shown on the home page and on About, so both say the same thing.
+// The three parts of the project, shown in the "Inside Ishara" section on the home page.
 export const PROJECT_PARTS = [
   {
     title: 'A PSL dataset',

@@ -16,18 +16,26 @@ import { KEY_FIGURES } from '@/core/constants/project'
         <RouterLink to="/about" class="btn btn-secondary mt-8">About the project</RouterLink>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2">
-        <article v-for="figure in KEY_FIGURES" :key="figure.label" class="card p-8">
-          <p class="text-[44px] font-semibold leading-none tracking-[-0.03em]">{{ figure.value }}</p>
-          <p class="mt-3 text-body text-ink-muted">{{ figure.label }}</p>
-        </article>
-        <article class="card p-8">
-          <h3 class="text-box-title">Why we built it</h3>
-          <p class="mt-3 text-body text-ink-muted">
-            Something anyone can open in a browser, with no special hardware and no appointment.
-          </p>
-        </article>
-        <p class="text-small text-ink-muted sm:col-span-2">
+      <div>
+        <div class="grid auto-rows-fr gap-6 sm:grid-cols-2">
+          <article
+            v-for="figure in KEY_FIGURES"
+            :key="figure.label"
+            class="card flex flex-col justify-between gap-6 p-8"
+          >
+            <p class="text-[44px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
+              {{ figure.value }}
+            </p>
+            <p class="text-body text-ink-muted">{{ figure.label }}</p>
+          </article>
+          <article class="flex flex-col justify-between gap-6 rounded-card bg-primary p-8 text-on-primary">
+            <h3 class="text-box-title">Why we built it</h3>
+            <p class="text-body text-white/85">
+              Something anyone can open in a browser, with no special hardware and no appointment.
+            </p>
+          </article>
+        </div>
+        <p class="mt-6 text-small text-ink-muted">
           Figures from our project proposal, citing People Groups and published sign language research.
         </p>
       </div>
