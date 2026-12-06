@@ -30,6 +30,13 @@ describe('CameraControls', () => {
     expect(wrapper.emitted('fullscreen')).toHaveLength(1)
   })
 
+  it('offers to exit full screen when in full screen', () => {
+    const wrapper = mount(CameraControls, { props: { ...props, fullscreen: true } })
+
+    expect(button(wrapper, 'Exit full screen').exists()).toBe(true)
+    expect(button(wrapper, 'Full screen').exists()).toBe(false)
+  })
+
   it('hides the switch button when there is only one camera', () => {
     const wrapper = mount(CameraControls, { props: { ...props, canSwitch: false } })
 

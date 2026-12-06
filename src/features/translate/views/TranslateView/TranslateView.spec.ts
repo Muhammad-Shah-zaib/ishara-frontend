@@ -49,7 +49,7 @@ describe('TranslateView', () => {
     const wrapper = mountView()
 
     expect(wrapper.find('video').exists()).toBe(false)
-    expect(wrapper.find('svg[aria-hidden="true"]').exists()).toBe(true)
+    expect(wrapper.text()).toContain('Camera is off')
     expect(wrapper.text()).not.toContain('How it works')
   })
 
@@ -159,14 +159,42 @@ describe('TranslateView', () => {
     expect(wrapper.text()).toContain('Paused')
   })
 
-  it('changes the caption size with A- and A+', async () => {
+  it('hides the text size buttons for now and keeps the default caption size', async () => {
     const wrapper = mountView()
     useTranscriptStore().addSentence('Hello.', 1)
     await wrapper.vm.$nextTick()
-    const caption = () => wrapper.find('[aria-live]').attributes('style')
 
-    expect(caption()).toContain('28px')
-    await wrapper.find('button[aria-label="Increase text size"]').trigger('click')
-    expect(caption()).toContain('36px')
+    expect(wrapper.find('button[aria-label="Increase text size"]').exists()).toBe(false)
+    expect(wrapper.find('[aria-live]').attributes('style')).toContain('28px')
+  })
+
+  it('keeps Start/Stop and switch camera on the stage in full screen, and exits again', async () => {
+    mockCamera(['camera2 1, facing front', 'camera2 0, facing back'])
+    const wrapper = mountView()
+    await startCamera(wrapper)
+    const stage = () => wrapper.find('.bg-stage')
+
+    // jsdom has no element Fullscreen API, so this takes the iPhone path: the stage covers the page.
+    await wrapper.find('button[aria-label="Full screen"]').trigger('click')
+    await flushPromises()
+
+    expect(stage().classes()).toContain('fixed')
+    expect(stage().find('button[aria-label="Switch camera"]').exists()).toBe(true)
+    expect(stage().findAll('button').some((b) => b.text() === 'Stop')).toBe(true)
+
+    await stage().find('button[aria-label="Exit full screen"]').trigger('click')
+    expect(stage().classes()).not.toContain('fixed')
+    expect(stage().find('button[aria-label="Exit full screen"]').exists()).toBe(false)
+  })
+
+  it('leaves the page-wide full screen with Escape', async () => {
+    const wrapper = mountView()
+    await wrapper.find('button[aria-label="Full screen"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.bg-stage').classes()).toContain('fixed')
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.bg-stage').classes()).not.toContain('fixed')
   })
 })

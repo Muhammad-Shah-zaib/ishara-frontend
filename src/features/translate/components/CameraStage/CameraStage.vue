@@ -4,12 +4,26 @@ import CameraPlaceholder from '../CameraPlaceholder/CameraPlaceholder.vue'
 import CaptionBar from '../CaptionBar/CaptionBar.vue'
 import LiveBadge from '../LiveBadge/LiveBadge.vue'
 
-defineProps<{ running: boolean; caption: string; captionSize: number; fps?: number; loading?: boolean }>()
+defineProps<{
+  running: boolean
+  caption: string
+  captionSize: number
+  fps?: number
+  loading?: boolean
+  /** Fills the screen. Also the fallback where the browser has no Fullscreen API (iPhone). */
+  fullscreen?: boolean
+}>()
 </script>
 
-<!-- The video area. The default slot holds the camera <video>; the placeholder shows when it is empty. -->
+<!--
+  The video area. The default slot holds the camera <video>; the placeholder shows when it is empty.
+  The `controls` slot sits in the top-right corner (used in full screen).
+-->
 <template>
-  <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-stage sm:aspect-video">
+  <div
+    class="overflow-hidden bg-stage"
+    :class="fullscreen ? 'fixed inset-0 z-50' : 'relative aspect-[4/3] rounded-card sm:aspect-video'"
+  >
     <slot><CameraPlaceholder /></slot>
     <div
       v-if="loading"
@@ -20,6 +34,9 @@ defineProps<{ running: boolean; caption: string; captionSize: number; fps?: numb
       <p class="text-ui">Loading the pose model…</p>
     </div>
     <LiveBadge :live="running" :fps="fps" class="absolute left-4 top-4" />
+    <div v-if="$slots.controls" class="absolute right-4 top-4">
+      <slot name="controls" />
+    </div>
     <CaptionBar :text="caption" :size="captionSize" class="absolute inset-x-0 bottom-0" />
   </div>
 </template>

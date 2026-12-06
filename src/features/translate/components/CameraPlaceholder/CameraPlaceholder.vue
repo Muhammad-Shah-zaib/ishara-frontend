@@ -1,14 +1,14 @@
-<!-- Stand-in for the camera feed: a dashed framing guide with a head-and-shoulders outline. -->
+<script setup lang="ts">
+import { Icon } from '@iconify/vue'
+</script>
+
+<!-- Stand-in for the camera feed while the camera is off. -->
 <template>
-  <svg
-    viewBox="0 0 160 132"
-    fill="none"
-    stroke="currentColor"
-    class="absolute left-1/2 top-[8%] w-[48%] -translate-x-1/2 text-white/25"
-    aria-hidden="true"
-  >
-    <rect x="1" y="1" width="158" height="130" rx="12" stroke-width="1.5" stroke-dasharray="6 6" />
-    <circle cx="80" cy="52" r="19" stroke-width="1.5" />
-    <path d="M44 132 C44 92 62 78 80 78 C98 78 116 92 116 132" stroke-width="1.5" />
-  </svg>
+  <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-white">
+    <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
+      <Icon icon="mdi:video-outline" width="32" height="32" aria-hidden="true" />
+    </span>
+    <p class="text-ui">Camera is off</p>
+    <p class="text-small text-white/60">Press Start to begin translating.</p>
+  </div>
 </template>

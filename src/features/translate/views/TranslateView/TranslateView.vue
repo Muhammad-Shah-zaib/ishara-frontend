@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { computed, ref, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import CameraControls from '../../components/CameraControls/CameraControls.vue'
 import CameraStage from '../../components/CameraStage/CameraStage.vue'
-import TextSizeControl from '../../components/TextSizeControl/TextSizeControl.vue'
+// Text size buttons are hidden for now; they may come back later.
+// import TextSizeControl from '../../components/TextSizeControl/TextSizeControl.vue'
 import TranscriptPanel from '../../components/TranscriptPanel/TranscriptPanel.vue'
 import TranslateIntro from '../../components/TranslateIntro/TranslateIntro.vue'
 import { useCameraSession } from '../../composables/useCameraSession'
@@ -30,11 +31,36 @@ async function toggle() {
   if (await translation.prepare()) await camera.start()
 }
 
-function fullscreen() {
+/**
+ * Full screen keeps Start/Stop and switch camera on the stage. Browsers without the
+ * Fullscreen API for elements (iPhone Safari) get the stage stretched over the page instead.
+ */
+const isFullscreen = ref(false)
+
+async function fullscreen() {
+  if (document.fullscreenElement) return void document.exitFullscreen()
+  if (isFullscreen.value) return void (isFullscreen.value = false)
   const el = stage.value?.$el as HTMLElement | undefined
-  if (document.fullscreenElement) void document.exitFullscreen()
-  else void el?.requestFullscreen?.()
+  try {
+    if (!el?.requestFullscreen) throw new Error('no Fullscreen API')
+    await el.requestFullscreen()
+  } catch {
+    isFullscreen.value = true
+  }
 }
+
+const syncFullscreen = () => (isFullscreen.value = document.fullscreenElement !== null)
+const exitOnEscape = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && isFullscreen.value && !document.fullscreenElement) isFullscreen.value = false
+}
+onMounted(() => {
+  document.addEventListener('fullscreenchange', syncFullscreen)
+  document.addEventListener('keydown', exitOnEscape)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('fullscreenchange', syncFullscreen)
+  document.removeEventListener('keydown', exitOnEscape)
+})
 </script>
 
 <template>
@@ -50,6 +76,7 @@ function fullscreen() {
           :fps="fps"
           :caption="store.current?.text ?? ''"
           :caption-size="captionSize.size.value"
+          :fullscreen="isFullscreen"
         >
           <video
             v-if="stream"
@@ -61,6 +88,17 @@ function fullscreen() {
             class="absolute inset-0 h-full w-full object-cover"
             :class="{ '-scale-x-100': facingMode === 'user' }"
           ></video>
+          <template v-if="isFullscreen" #controls>
+            <CameraControls
+              :running="isRunning"
+              :loading="isLoading"
+              :can-switch="hasBackCamera"
+              fullscreen
+              @toggle="toggle"
+              @switch-camera="switchCamera"
+              @fullscreen="fullscreen"
+            />
+          </template>
         </CameraStage>
 
         <p v-if="error" role="alert" class="flex items-center gap-2 text-small text-ink sm:text-body">
@@ -77,12 +115,14 @@ function fullscreen() {
             @switch-camera="switchCamera"
             @fullscreen="fullscreen"
           />
+          <!-- Hidden for now, may come back later.
           <TextSizeControl
             :can-decrease="captionSize.canDecrease.value"
             :can-increase="captionSize.canIncrease.value"
             @decrease="captionSize.decrease"
             @increase="captionSize.increase"
           />
+          -->
         </div>
 
         <p class="text-small text-ink-muted sm:text-body">

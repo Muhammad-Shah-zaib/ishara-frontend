@@ -29,6 +29,20 @@ describe('CameraStage', () => {
     })
 
     expect(wrapper.find('[data-test="feed"]').exists()).toBe(true)
-    expect(wrapper.find('svg[aria-hidden="true"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Camera is off')
+  })
+
+  it('shows the placeholder when there is no video', () => {
+    expect(mountStage({ caption: '' }).text()).toContain('Camera is off')
+  })
+
+  it('covers the screen and shows the controls slot in full screen', () => {
+    const wrapper = mount(CameraStage, {
+      props: { running: false, caption: '', captionSize: 28, fullscreen: true },
+      slots: { controls: '<button data-test="stop">Stop</button>' },
+    })
+
+    expect(wrapper.classes()).toContain('fixed')
+    expect(wrapper.find('[data-test="stop"]').exists()).toBe(true)
   })
 })
