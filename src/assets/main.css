@@ -6,7 +6,7 @@
 @import "@fontsource/roboto/700.css";
 
 /*
- * Ishara design tokens — "Oat & Olive" (see DESIGN/DESIGN.md).
+ * Ishara design tokens: "Oat & Olive" (see DESIGN/DESIGN.md).
  * Resetting the default palette, shadows and radii keeps the app on-system:
  * only the tokens below exist as utilities (bg-primary, text-ink, border-outline…).
  */
@@ -48,7 +48,7 @@
   --color-caption-panel: #161616;
   --color-stage: #26251f; /* camera stage behind the live video */
 
-  /* Reserved accent — small highlights (badges) only, never buttons */
+  /* Reserved accent: small highlights (badges) only, never buttons */
   --color-accent: #c99a2e;
 
   --color-white: #ffffff;

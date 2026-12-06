@@ -11,14 +11,20 @@ npm run verify         # tests + type check + build: run this before pushing
 
 ## Where tests live
 
-Tests are co-located: a `__tests__/` folder next to the code, named `<Name>.spec.ts`.
+**Components** (and views, layouts, pages) each get their own folder, with the spec beside the `.vue` file:
 
 ```
-features/auth/components/LoginForm.vue
-features/auth/components/__tests__/LoginForm.spec.ts
+features/auth/components/LoginForm/LoginForm.vue
+features/auth/components/LoginForm/LoginForm.spec.ts
 ```
 
-Moving or deleting a feature takes its tests with it.
+Import a component by its full path (`@/core/components/AppLogo/AppLogo.vue`, or `../LoginForm/LoginForm.vue` inside a feature). A spec imports its own component as `./LoginForm.vue`.
+
+**Everything else** (stores, composables, utils, services, router) keeps a `__tests__/` folder next to the code, named `<Name>.spec.ts`.
+
+`src/structure.spec.ts` fails if a component is not in its own folder or has no spec, so a new component cannot be added without a test. Only `App.vue` is exempt.
+
+Moving or deleting a component takes its folder, and its test, with it.
 
 ## What to test
 
@@ -29,7 +35,7 @@ Moving or deleting a feature takes its tests with it.
 | Layouts | `mount` with a slot | `SecondaryLayout` has no `nav` and shows the footer tagline |
 | Full flows (later) | Playwright, in `e2e/` | Log in and land on the translate page |
 
-Expectation: every composable and store gets a spec, and so does every shared component in `core/`.
+Expectation: every component, composable and store gets a spec (enforced for components by `src/structure.spec.ts`).
 
 ## Conventions
 
@@ -46,7 +52,7 @@ Expectation: every composable and store gets a spec, and so does every shared co
 ```ts
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import LoginForm from '../LoginForm.vue'
+import LoginForm from './LoginForm.vue'
 
 it('emits guest when continuing without an account', async () => {
   const wrapper = mount(LoginForm, { global: { stubs: { RouterLink: RouterLinkStub } } })

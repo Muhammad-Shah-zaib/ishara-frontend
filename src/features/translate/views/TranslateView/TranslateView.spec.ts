@@ -1,0 +1,172 @@
+import { createPinia } from 'pinia'
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { useTranscriptStore } from '../../stores/transcriptStore'
+import { createPoseDetector, type PoseDetector } from '../../services/poseDetector'
+import { connectTranslationSocket } from '../../services/translationSocket'
+import TranslateView from './TranslateView.vue'
+
+vi.mock('../../services/poseDetector', () => ({
+  createPoseDetector: vi.fn().mockResolvedValue({ detect: vi.fn(), close: vi.fn() }),
+}))
+vi.mock('../../services/translationSocket', () => ({
+  connectTranslationSocket: vi.fn(async ({ onConnectedChange }) => {
+    onConnectedChange(true)
+    return { sendPose: vi.fn(), close: () => onConnectedChange(false) }
+  }),
+}))
+
+const mountView = () =>
+  mount(TranslateView, { global: { stubs: { RouterLink: RouterLinkStub }, plugins: [createPinia()] } })
+
+function mockCamera(cameraLabels: string[] = ['Integrated Camera']) {
+  const track = { stop: vi.fn() }
+  const getUserMedia = vi.fn().mockResolvedValue({ getTracks: () => [track] })
+  const enumerateDevices = vi.fn().mockResolvedValue(cameraLabels.map((label) => ({ kind: 'videoinput', label })))
+  Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia, enumerateDevices }, configurable: true })
+  return { getUserMedia, track }
+}
+
+const startCamera = async (wrapper: ReturnType<typeof mountView>) => {
+  await wrapper.findAll('button').find((b) => b.text() === 'Start')!.trigger('click')
+  await flushPromises()
+}
+
+afterEach(() => {
+  Reflect.deleteProperty(navigator, 'mediaDevices')
+})
+
+describe('TranslateView', () => {
+  it('renders the page title, model status and an empty transcript', () => {
+    const wrapper = mountView()
+
+    expect(wrapper.find('h1').text()).toBe('Translate')
+    expect(wrapper.text()).toContain('Model offline')
+    expect(wrapper.text()).toContain('Subtitles will appear here as you sign.')
+  })
+
+  it('starts with the camera off: placeholder shown, no video, no pipeline card', () => {
+    const wrapper = mountView()
+
+    expect(wrapper.find('video').exists()).toBe(false)
+    expect(wrapper.find('svg[aria-hidden="true"]').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('How it works')
+  })
+
+  it('loads MediaPipe with a spinner first, then opens the camera', async () => {
+    const { getUserMedia } = mockCamera()
+    let ready!: (detector: PoseDetector) => void
+    vi.mocked(createPoseDetector).mockReturnValueOnce(new Promise((resolve) => (ready = resolve)))
+    const wrapper = mountView()
+
+    await wrapper.findAll('button').find((b) => b.text() === 'Start')!.trigger('click')
+
+    expect(wrapper.text()).toContain('Loading the pose model…')
+    expect(wrapper.findAll('button').find((b) => b.text() === 'Loading…')!.attributes('disabled')).toBeDefined()
+    expect(getUserMedia).not.toHaveBeenCalled()
+
+    ready({ detect: vi.fn(), close: vi.fn() })
+    await flushPromises()
+
+    expect(wrapper.text()).not.toContain('Loading the pose model…')
+    expect(getUserMedia).toHaveBeenCalledOnce()
+    expect(wrapper.text()).toContain('Stop')
+  })
+
+  it('shows an error and keeps the camera closed when MediaPipe fails to load', async () => {
+    const { getUserMedia } = mockCamera()
+    vi.mocked(createPoseDetector).mockRejectedValueOnce(new Error('offline'))
+    const wrapper = mountView()
+
+    await startCamera(wrapper)
+
+    expect(wrapper.find('[role="alert"]').text()).toContain('Could not load the pose model')
+    expect(getUserMedia).not.toHaveBeenCalled()
+  })
+
+  it('connects to the model while the camera runs and shows the sentences it sends', async () => {
+    mockCamera()
+    const wrapper = mountView()
+    await startCamera(wrapper)
+
+    expect(wrapper.text()).toContain('Model connected')
+
+    const { onSentence } = vi.mocked(connectTranslationSocket).mock.lastCall![0]
+    onSentence('How are you?')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[aria-live]').text()).toBe('How are you?')
+
+    await wrapper.findAll('button').find((b) => b.text() === 'Stop')!.trigger('click')
+    expect(wrapper.text()).toContain('Model offline')
+  })
+
+  it('opens the camera on Start and releases it on Stop', async () => {
+    const { getUserMedia, track } = mockCamera()
+    const wrapper = mountView()
+    const toggle = () => wrapper.findAll('button').find((b) => ['Stop', 'Start'].includes(b.text()))!
+
+    expect(toggle().text()).toBe('Start')
+    expect(wrapper.text()).toContain('Paused')
+
+    await toggle().trigger('click')
+    await flushPromises()
+
+    expect(getUserMedia).toHaveBeenCalledOnce()
+    expect(toggle().text()).toBe('Stop')
+    expect(wrapper.text()).toContain('Live')
+    expect(wrapper.find('video').exists()).toBe(true)
+
+    await toggle().trigger('click')
+
+    expect(track.stop).toHaveBeenCalled()
+    expect(toggle().text()).toBe('Start')
+    expect(wrapper.find('video').exists()).toBe(false)
+  })
+
+  it('hides the switch-camera button on a device with only a front camera (laptop)', async () => {
+    mockCamera(['Integrated Camera'])
+    const wrapper = mountView()
+    await startCamera(wrapper)
+
+    expect(wrapper.find('button[aria-label="Switch camera"]').exists()).toBe(false)
+  })
+
+  it('shows the switch-camera button when a back camera is detected and opens it', async () => {
+    const { getUserMedia } = mockCamera(['camera2 1, facing front', 'camera2 0, facing back'])
+    const wrapper = mountView()
+    await startCamera(wrapper)
+
+    const switchButton = wrapper.find('button[aria-label="Switch camera"]')
+    expect(switchButton.exists()).toBe(true)
+
+    await switchButton.trigger('click')
+    await flushPromises()
+
+    expect(getUserMedia).toHaveBeenLastCalledWith(
+      expect.objectContaining({ video: expect.objectContaining({ facingMode: 'environment' }) }),
+    )
+  })
+
+  it('shows an error when camera permission is denied', async () => {
+    const getUserMedia = vi.fn().mockRejectedValue(new DOMException('denied', 'NotAllowedError'))
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true })
+    const wrapper = mountView()
+
+    await wrapper.findAll('button').find((b) => b.text() === 'Start')!.trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').text()).toContain('permission was denied')
+    expect(wrapper.text()).toContain('Paused')
+  })
+
+  it('changes the caption size with A- and A+', async () => {
+    const wrapper = mountView()
+    useTranscriptStore().addSentence('Hello.', 1)
+    await wrapper.vm.$nextTick()
+    const caption = () => wrapper.find('[aria-live]').attributes('style')
+
+    expect(caption()).toContain('28px')
+    await wrapper.find('button[aria-label="Increase text size"]').trigger('click')
+    expect(caption()).toContain('36px')
+  })
+})
