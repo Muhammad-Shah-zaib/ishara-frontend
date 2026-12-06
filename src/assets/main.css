@@ -51,6 +51,9 @@
   /* Reserved accent: small highlights (badges) only, never buttons */
   --color-accent: #c99a2e;
 
+  /* Errors: invalid fields and their messages */
+  --color-danger: #b42318;
+
   --color-white: #ffffff;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -299,6 +302,15 @@
     background-color: var(--color-surface-input);
     color: var(--color-ink);
     font-size: 16px;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+  /* The message under an invalid field. */
+  .field-error {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-danger);
   }
 
   .card {

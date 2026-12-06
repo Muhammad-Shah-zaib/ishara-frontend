@@ -29,7 +29,7 @@ function onSubmit() {
         placeholder="Your name"
         :aria-invalid="submitted && !!errors.name"
       />
-      <p v-if="submitted && errors.name" class="mt-1 text-small text-ink-muted" role="alert">
+      <p v-if="submitted && errors.name" class="field-error" role="alert">
         {{ errors.name }}
       </p>
     </div>
@@ -45,7 +45,7 @@ function onSubmit() {
         placeholder="you@example.com"
         :aria-invalid="submitted && !!errors.email"
       />
-      <p v-if="submitted && errors.email" class="mt-1 text-small text-ink-muted" role="alert">
+      <p v-if="submitted && errors.email" class="field-error" role="alert">
         {{ errors.email }}
       </p>
     </div>
@@ -73,7 +73,7 @@ function onSubmit() {
           <Icon :icon="showPassword ? 'mdi:eye-off-outline' : 'mdi:eye-outline'" width="22" height="22" />
         </button>
       </div>
-      <p v-if="submitted && errors.password" class="mt-1 text-small text-ink-muted" role="alert">
+      <p v-if="submitted && errors.password" class="field-error" role="alert">
         {{ errors.password }}
       </p>
     </div>
