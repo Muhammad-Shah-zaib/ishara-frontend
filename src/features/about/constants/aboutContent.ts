@@ -1,18 +1,38 @@
 // Copy for the About page.
 
-export const COMMUNITY_POINTS = [
-  {
-    title: 'Consent comes first',
-    text: 'Every signer agreed to have their videos recorded and used for the project, and knows the data could be shared publicly with researchers on request.',
-  },
-  {
-    title: 'Checked by professionals',
-    text: 'Two of our 12 signers are professional interpreters at DeafTawk. As well as signing, they helped us verify and annotate the dataset, so every sentence matches its Urdu meaning.',
-  },
-]
+import team from '../data/team.json'
 
-export const TEAM = [
-  { name: 'Muhammad Shahzaib', initials: 'MS' },
-  { name: 'Huda Noor', initials: 'HN' },
-  { name: 'Quratulain Azhar', initials: 'QA' },
+export interface TeamMember {
+  name: string
+  initials: string
+  /** What they work on, e.g. "Model and dataset". Shown under the name when set. */
+  role?: string
+  /** Profile links (GitHub, LinkedIn...). Shown under the role when set. */
+  links?: { label: string; href: string }[]
+  /** The supervisor's card is drawn in the primary colour. */
+  supervisor?: boolean
+}
+
+/** Everyone on the About page, in the order shown. The order comes from `data/team.json`: edit it there. */
+export const TEAM: TeamMember[] = team
+
+export const SUPERVISOR = TEAM.find((member) => member.supervisor)!
+
+export const ACKNOWLEDGEMENTS = [
+  {
+    title: SUPERVISOR.name,
+    text: 'For supervising the project and guiding us throughout.',
+  },
+  {
+    title: 'Interpreters at DeafTawk',
+    text: 'For signing with us and verifying the dataset, so every sentence matches its Urdu meaning.',
+  },
+  {
+    title: 'Our 12 signers',
+    text: 'For signing the sentences in our dataset and agreeing to have their recordings used for this project.',
+  },
+  {
+    title: 'NUST H-12, Islamabad',
+    text: 'For supporting Ishara as our final year project.',
+  },
 ]

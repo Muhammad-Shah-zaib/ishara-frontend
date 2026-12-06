@@ -1,0 +1,6 @@
+[
+  { "name": "Dr Neelma Naz", "initials": "NN", "role": "Supervisor", "supervisor": true },
+  { "name": "Quratulain Azhar", "initials": "QA" },
+  { "name": "Huda Noor", "initials": "HN" },
+  { "name": "Muhammad Shahzaib", "initials": "MS" }
+]
