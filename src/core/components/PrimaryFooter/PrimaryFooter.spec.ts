@@ -1,7 +1,7 @@
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { APP_TAGLINE } from '@/core/constants/app'
+import { APP_NAME, APP_TAGLINE } from '@/core/constants/app'
 import { useSessionStore } from '@/core/stores/sessionStore'
 import type { User } from '@/core/types/user'
 import PrimaryFooter from './PrimaryFooter.vue'
@@ -22,13 +22,12 @@ describe('PrimaryFooter', () => {
     const wrapper = mount(PrimaryFooter, { global: { stubs: { RouterLink: RouterLinkStub } } })
 
     expect(wrapper.text()).toContain(APP_TAGLINE)
-    expect(wrapper.find('a[aria-label="ishara home"]').exists()).toBe(true)
+    expect(wrapper.find(`a[aria-label="${APP_NAME} home"]`).exists()).toBe(true)
   })
 
   it('offers About us and Log in to a guest', () => {
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
-      ['FAQ', '/home#faq'],
       ['Log in', '/login'],
     ])
   })
@@ -38,7 +37,6 @@ describe('PrimaryFooter', () => {
 
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
-      ['FAQ', '/home#faq'],
       ['Translate', '/translate'],
     ])
   })

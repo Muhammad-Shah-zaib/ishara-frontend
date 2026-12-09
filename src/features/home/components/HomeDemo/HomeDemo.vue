@@ -20,9 +20,9 @@ import { PIPELINE_STEPS } from '@/core/constants/pipeline'
 
     <div class="card flex flex-col justify-center p-6 sm:p-10">
       <p class="text-eyebrow">How it works</p>
-      <h2 class="text-item-title mt-3 max-w-[22ch]">From your signing to subtitles in four steps</h2>
+      <h2 class="text-item-title mt-3 max-w-[22ch]">From your signing to subtitles in three steps</h2>
       <div class="mt-8">
-        <PipelineSteps :steps="PIPELINE_STEPS" />
+        <PipelineSteps :steps="PIPELINE_STEPS.filter((step) => step.title !== 'Pose')" />
       </div>
     </div>
   </div>

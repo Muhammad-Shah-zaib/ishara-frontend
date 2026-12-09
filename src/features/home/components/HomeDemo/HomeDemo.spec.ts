@@ -12,7 +12,8 @@ describe('HomeDemo', () => {
     expect(wrapper.find('[aria-live="polite"]').text()).toBe(DEMO_VIDEO.caption)
   })
 
-  it('explains every pipeline step beside the clip', () => {
-    for (const step of PIPELINE_STEPS) expect(wrapper.text()).toContain(step.title)
+  it('explains the pipeline beside the clip, without the Pose step', () => {
+    expect(wrapper.text()).not.toContain('Pose')
+    for (const step of PIPELINE_STEPS.filter((s) => s.title !== 'Pose')) expect(wrapper.text()).toContain(step.title)
   })
 })

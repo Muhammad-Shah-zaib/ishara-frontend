@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { APP_NAME } from '@/core/constants/app'
 import AppLogo from './AppLogo.vue'
 
 describe('AppLogo', () => {
@@ -7,7 +8,7 @@ describe('AppLogo', () => {
     const wrapper = mount(AppLogo)
 
     expect(wrapper.find('svg').exists()).toBe(true)
-    expect(wrapper.text()).toBe('ishara.')
+    expect(wrapper.text()).toBe(`${APP_NAME}.`)
   })
 
   it('hides the wordmark on phones when compact, keeping the mark', () => {

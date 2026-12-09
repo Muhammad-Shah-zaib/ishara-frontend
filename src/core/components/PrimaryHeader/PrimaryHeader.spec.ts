@@ -1,6 +1,7 @@
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { APP_NAME } from '@/core/constants/app'
 import { useSessionStore } from '@/core/stores/sessionStore'
 import type { User } from '@/core/types/user'
 import PrimaryHeader from './PrimaryHeader.vue'
@@ -32,7 +33,7 @@ describe('PrimaryHeader', () => {
     useSessionStore().ready = true
     const wrapper = mountHeader()
 
-    expect(wrapper.find('a[aria-label="ishara home"]').exists()).toBe(true)
+    expect(wrapper.find(`a[aria-label="${APP_NAME} home"]`).exists()).toBe(true)
     expect(linkTargets(wrapper)).toEqual(['/home', '/login'])
     expect(wrapper.text()).not.toContain('About')
   })

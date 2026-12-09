@@ -13,7 +13,7 @@ import { KEY_FIGURES } from '@/core/constants/project'
           A Deaf person in Pakistan shouldn't need an interpreter to be understood at a hospital, a bank or a
           classroom.
         </p>
-        <RouterLink to="/about" class="btn btn-secondary mt-8">About the project</RouterLink>
+        <RouterLink to="/about" class="btn btn-secondary mt-8">About us</RouterLink>
       </div>
 
       <div>

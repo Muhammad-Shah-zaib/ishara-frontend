@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import AppLogo from '@/core/components/AppLogo/AppLogo.vue'
-import { APP_TAGLINE } from '@/core/constants/app'
+import { APP_NAME, APP_TAGLINE } from '@/core/constants/app'
 </script>
 
 <!-- Account pages (log in, sign up…): wordmark-only header, slim footer, no navigation. -->
 <template>
   <div class="flex min-h-screen flex-col">
     <header class="container-page py-4 sm:py-6">
-      <RouterLink to="/" aria-label="ishara home" class="inline-block">
+      <RouterLink to="/" :aria-label="`${APP_NAME} home`" class="inline-block">
         <AppLogo />
       </RouterLink>
     </header>

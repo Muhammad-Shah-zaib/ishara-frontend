@@ -25,7 +25,7 @@ describe('HomeView', () => {
 
   it('explains the pipeline beside the clip, without a LIVE label', () => {
     expect(wrapper.text()).toContain('How it works')
-    for (const title of ['Camera', 'Pose', 'Model', 'Subtitles']) expect(wrapper.text()).toContain(title)
+    for (const title of ['Camera', 'Model', 'Subtitles']) expect(wrapper.text()).toContain(title)
     expect(wrapper.find('[aria-live]').text()).toBe(DEMO_VIDEO.caption)
   })
 
@@ -40,9 +40,9 @@ describe('HomeView', () => {
     expect(wrapper.find('#inside h2').text()).toBe('Our own dataset, our own model.')
   })
 
-  it('gives tips, then answers questions in the #faq section', () => {
+  it('gives tips before you start', () => {
     expect(wrapper.text()).toContain('Get the best results.')
-    expect(wrapper.find('#faq button[aria-expanded]').exists()).toBe(true)
+    expect(wrapper.find('#faq').exists()).toBe(false)
   })
 
   it('shows who it is for and ends with a call to try it', () => {
