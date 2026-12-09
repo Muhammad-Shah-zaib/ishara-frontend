@@ -20,7 +20,7 @@ const links = computed(() => [
       class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="flex flex-col gap-2">
-        <RouterLink to="/home" aria-label="ishara home" class="self-start">
+        <RouterLink to="/home" aria-label="Raabta AI home" class="self-start">
           <AppLogo on-primary />
         </RouterLink>
         <p class="text-small text-footer-text">{{ APP_TAGLINE }}</p>

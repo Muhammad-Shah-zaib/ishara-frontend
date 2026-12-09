@@ -99,7 +99,6 @@ features/home/
     ├── HandPoseIllustration.vue  # the hand as connected points (used by HomeInside)
     ├── HomeAudience.vue          # "Who it's for": three cards
     ├── HomeTips.vue              # "Before you start": three tips with icons
-    ├── HomeFaq.vue               # #faq: the questions in a BaseAccordion (the footer links here)
     └── HomeCta.vue               # "Ready to try it?" band
 ```
 

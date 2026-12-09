@@ -13,7 +13,7 @@ describe('SecondaryLayout', () => {
   it('renders the wordmark header without navigation', () => {
     const wrapper = mountLayout()
 
-    expect(wrapper.find('header').text()).toContain('ishara')
+    expect(wrapper.find('header').text()).toContain('Raabta AI')
     expect(wrapper.find('header nav').exists()).toBe(false)
   })
 

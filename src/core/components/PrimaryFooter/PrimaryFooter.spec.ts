@@ -22,13 +22,12 @@ describe('PrimaryFooter', () => {
     const wrapper = mount(PrimaryFooter, { global: { stubs: { RouterLink: RouterLinkStub } } })
 
     expect(wrapper.text()).toContain(APP_TAGLINE)
-    expect(wrapper.find('a[aria-label="ishara home"]').exists()).toBe(true)
+    expect(wrapper.find('a[aria-label="Raabta AI home"]').exists()).toBe(true)
   })
 
   it('offers About us and Log in to a guest', () => {
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
-      ['FAQ', '/home#faq'],
       ['Log in', '/login'],
     ])
   })
@@ -38,7 +37,6 @@ describe('PrimaryFooter', () => {
 
     expect(footerLinks()).toEqual([
       ['About us', '/about'],
-      ['FAQ', '/home#faq'],
       ['Translate', '/translate'],
     ])
   })

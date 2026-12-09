@@ -20,8 +20,8 @@ describe('HomeInside', () => {
     expect(wrapper.findAll('ol li h3').map((h) => h.text())).toEqual(PROJECT_PARTS.map((part) => part.title))
   })
 
-  it('credits the interpreters and states the scope', () => {
-    expect(wrapper.text()).toContain('Verified by professional interpreters.')
-    expect(wrapper.text()).toContain('Pakistani Sign Language to Urdu')
+  it('says the dataset is verified, without a scope note', () => {
+    expect(wrapper.text()).toContain('Our dataset is verified by professional signers.')
+    expect(wrapper.text()).not.toContain('Scope.')
   })
 })

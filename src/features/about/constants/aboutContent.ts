@@ -24,15 +24,15 @@ export const ACKNOWLEDGEMENTS = [
     text: 'For supervising the project and guiding us throughout.',
   },
   {
-    title: 'Interpreters at DeafTawk',
+    title: 'Professional interpreters',
     text: 'For signing with us and verifying the dataset, so every sentence matches its Urdu meaning.',
   },
   {
-    title: 'Our 12 signers',
+    title: 'Our signers',
     text: 'For signing the sentences in our dataset and agreeing to have their recordings used for this project.',
   },
   {
     title: 'NUST H-12, Islamabad',
-    text: 'For supporting Ishara as our final year project.',
+    text: 'For supporting Raabta AI as our final year project.',
   },
 ]

@@ -7,7 +7,7 @@ describe('AboutHero', () => {
 
   it('has the page headline as the only h1', () => {
     expect(wrapper.findAll('h1')).toHaveLength(1)
-    expect(wrapper.find('h1').text()).toBe('The people behind Ishara.')
+    expect(wrapper.find('h1').text()).toBe('The people behind Raabta AI.')
   })
 
   it('shows the team beside the text', () => {

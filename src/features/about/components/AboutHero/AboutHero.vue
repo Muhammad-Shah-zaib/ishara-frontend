@@ -8,9 +8,9 @@ import AboutTeam from '../AboutTeam/AboutTeam.vue'
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
         <p class="text-eyebrow">About us</p>
-        <h1 class="text-section-title mt-6 max-w-[14ch]">The people behind Ishara.</h1>
+        <h1 class="text-section-title mt-6 max-w-[14ch]">The people behind Raabta AI.</h1>
         <p class="mt-8 max-w-[520px] text-lead text-ink">
-          We're a team of three at NUST H-12, Islamabad. Ishara, a translator from Pakistani Sign Language to
+          We're a team of three at NUST H-12, Islamabad. Raabta AI, a translator from Pakistani Sign Language to
           Urdu, is our final year project.
         </p>
         <p class="mt-6 max-w-[520px] text-body text-ink-muted">

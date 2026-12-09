@@ -2,7 +2,7 @@
 export const PROJECT_PARTS = [
   {
     title: 'A PSL dataset',
-    text: '65 everyday sentences signed by 12 signers, about 7,200 clips in all, each annotated in Urdu.',
+    text: 'Everyday sentences in Pakistani Sign Language, each annotated in Urdu.',
   },
   {
     title: 'Our own model',

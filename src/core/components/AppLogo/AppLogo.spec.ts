@@ -7,7 +7,7 @@ describe('AppLogo', () => {
     const wrapper = mount(AppLogo)
 
     expect(wrapper.find('svg').exists()).toBe(true)
-    expect(wrapper.text()).toBe('ishara.')
+    expect(wrapper.text()).toBe('Raabta AI.')
   })
 
   it('hides the wordmark on phones when compact, keeping the mark', () => {

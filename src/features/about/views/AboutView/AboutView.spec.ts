@@ -6,7 +6,7 @@ describe('AboutView', () => {
   const wrapper = mount(AboutView, { global: { stubs: { RouterLink: RouterLinkStub } } })
 
   it('opens with the hero headline', () => {
-    expect(wrapper.find('h1').text()).toBe('The people behind Ishara.')
+    expect(wrapper.find('h1').text()).toBe('The people behind Raabta AI.')
   })
 
   it('is about the people: the team in the hero, then thanks', () => {

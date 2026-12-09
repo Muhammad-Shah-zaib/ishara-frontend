@@ -32,7 +32,7 @@ describe('PrimaryHeader', () => {
     useSessionStore().ready = true
     const wrapper = mountHeader()
 
-    expect(wrapper.find('a[aria-label="ishara home"]').exists()).toBe(true)
+    expect(wrapper.find('a[aria-label="Raabta AI home"]').exists()).toBe(true)
     expect(linkTargets(wrapper)).toEqual(['/home', '/login'])
     expect(wrapper.text()).not.toContain('About')
   })

@@ -8,7 +8,7 @@ import { APP_TAGLINE } from '@/core/constants/app'
 <template>
   <div class="flex min-h-screen flex-col">
     <header class="container-page py-4 sm:py-6">
-      <RouterLink to="/" aria-label="ishara home" class="inline-block">
+      <RouterLink to="/" aria-label="Raabta AI home" class="inline-block">
         <AppLogo />
       </RouterLink>
     </header>

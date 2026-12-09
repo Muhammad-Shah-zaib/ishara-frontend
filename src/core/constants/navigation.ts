@@ -9,5 +9,4 @@ export interface NavLink {
  */
 export const FOOTER_LINKS: NavLink[] = [
   { label: 'About us', to: '/about' },
-  { label: 'FAQ', to: '/home#faq' },
 ]

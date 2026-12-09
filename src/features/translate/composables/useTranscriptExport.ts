@@ -19,7 +19,7 @@ export function useTranscriptExport() {
     const url = URL.createObjectURL(new Blob([store.asText], { type: 'text/plain' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = 'ishara-transcript.txt'
+    link.download = 'raabta-ai-transcript.txt'
     link.click()
     URL.revokeObjectURL(url)
   }
