@@ -9,7 +9,7 @@ describe('AppToaster', () => {
     toast.dismiss()
   })
 
-  it('shows a success toast with the Ishara styling', async () => {
+  it('shows a success toast with the Raabta AI styling', async () => {
     const wrapper = mount(AppToaster, { attachTo: document.body })
 
     toast.success('Name updated.')

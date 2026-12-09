@@ -15,7 +15,7 @@ describe('AboutHero', () => {
     expect(wrapper.findAll('ul li h3')).toHaveLength(4)
   })
 
-  it('says what Ishara is and why we built it', () => {
+  it('says what Raabta AI is and why we built it', () => {
     expect(wrapper.text()).toContain('Pakistani Sign Language to Urdu')
     expect(wrapper.text()).toContain('without waiting for an interpreter')
   })

@@ -1,4 +1,4 @@
-# Ishara Frontend
+# Raabta AI Frontend
 
 Vue 3 + TypeScript + Vite, with Tailwind CSS, Pinia, Vue Router and Iconify.
 

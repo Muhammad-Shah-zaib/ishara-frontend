@@ -7,7 +7,7 @@ import { APP_CONFIG } from '@/core/constants/config'
 /**
  * The app's one toast area, mounted in App.vue. Show a toast from anywhere with
  * `import { toast } from 'vue-sonner'` and `toast.success('Saved.')` (or `toast.error`).
- * vue-sonner gives the stacking and slide animation; the look comes from the Ishara tokens.
+ * vue-sonner gives the stacking and slide animation; the look comes from the Raabta AI tokens.
  * Position and duration come from APP_CONFIG.toast.
  */
 </script>

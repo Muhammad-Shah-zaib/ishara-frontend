@@ -1,7 +1,7 @@
 import { computed, reactive, ref } from 'vue'
 import { EMAIL_PATTERN } from './useLoginForm'
 
-/** The backend's rule for new passwords (`NewPassword` in ishara-backend). */
+/** The backend's rule for new passwords (`NewPassword` in raabta-ai-backend). */
 export const MIN_PASSWORD_LENGTH = 8
 
 export function useSignupForm() {

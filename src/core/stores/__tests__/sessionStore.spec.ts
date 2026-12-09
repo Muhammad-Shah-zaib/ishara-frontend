@@ -11,7 +11,7 @@ vi.mock('@/core/api/client', async (importOriginal) => ({
 const request = vi.mocked(apiRequest)
 const admin = {
   id: '1',
-  email: 'admin@ishara.dev',
+  email: 'admin@raabta.dev',
   role: 'admin',
   email_verified: true,
   created_at: '2026-11-29T00:00:00Z',
@@ -60,13 +60,13 @@ describe('sessionStore', () => {
     request.mockResolvedValueOnce(admin)
     const session = useSessionStore()
 
-    await session.login('admin@ishara.dev', 'secret')
+    await session.login('admin@raabta.dev', 'secret')
 
     expect(request).toHaveBeenCalledWith('/auth/login', {
       method: 'POST',
-      body: { email: 'admin@ishara.dev', password: 'secret' },
+      body: { email: 'admin@raabta.dev', password: 'secret' },
     })
-    expect(session.user?.email).toBe('admin@ishara.dev')
+    expect(session.user?.email).toBe('admin@raabta.dev')
   })
 
   it('clears the user on logout, even if the request fails', async () => {

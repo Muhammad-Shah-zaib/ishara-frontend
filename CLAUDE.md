@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Ishara is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, settings, translate (camera at 30 fps → MediaPipe upper-body pose → `/translate/ws` WebSocket → sentences; see `useTranslation`. The backend translator is a mock until the model exists). The backend is `../ishara-backend` (FastAPI); the frontend talks to it through `core/api/client.ts` with httpOnly auth cookies. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
+Raabta AI is the web frontend for live subtitles of Pakistani Sign Language. Stack: Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Features: auth, home, about, settings, translate (camera at 30 fps → MediaPipe upper-body pose → `/translate/ws` WebSocket → sentences; see `useTranslation`. The backend translator is a mock until the model exists). The backend is `../raabta-ai-backend` (FastAPI); the frontend talks to it through `core/api/client.ts` with httpOnly auth cookies. The design spec is `../../DESIGN/DESIGN.md`, with mockups next to it.
 
 ## Commands
 
@@ -29,7 +29,7 @@ There is no linter configured.
 
 ## Styling
 
-All styling comes from `src/assets/main.css`. It resets Tailwind's default colours, shadows and radii (`--color-*: initial` and so on), so only the Ishara tokens exist as utilities (`bg-primary`, `text-ink`, `border-outline`, `rounded-card`). It also defines the type utilities (`text-page-title`, `text-lead`...) and the shared classes (`btn`, `btn-primary`, `field`, `card`, `link`). Do not use arbitrary hex colours or default Tailwind palette classes. They do not exist and would silently do nothing. No shadows, gradients or pill-shaped buttons.
+All styling comes from `src/assets/main.css`. It resets Tailwind's default colours, shadows and radii (`--color-*: initial` and so on), so only the Raabta AI tokens exist as utilities (`bg-primary`, `text-ink`, `border-outline`, `rounded-card`). It also defines the type utilities (`text-page-title`, `text-lead`...) and the shared classes (`btn`, `btn-primary`, `field`, `card`, `link`). Do not use arbitrary hex colours or default Tailwind palette classes. They do not exist and would silently do nothing. No shadows, gradients or pill-shaped buttons.
 
 ## Icons
 

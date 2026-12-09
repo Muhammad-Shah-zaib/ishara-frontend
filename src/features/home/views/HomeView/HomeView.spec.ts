@@ -35,7 +35,7 @@ describe('HomeView', () => {
     expect(wrapper.findAllComponents(RouterLinkStub).map((link) => link.props('to'))).toContain('/about')
   })
 
-  it('explains what is inside Ishara after the mission', () => {
+  it('explains what is inside Raabta AI after the mission', () => {
     expect(wrapper.find('#why ~ #inside').exists()).toBe(true)
     expect(wrapper.find('#inside h2').text()).toBe('Our own dataset, our own model.')
   })

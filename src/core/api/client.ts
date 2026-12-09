@@ -1,5 +1,5 @@
 /**
- * Fetch wrapper for the Ishara API.
+ * Fetch wrapper for the Raabta AI API.
  *
  * Auth lives in httpOnly cookies the browser sends itself (`credentials: 'include'`), so no token
  * is ever handled here. When a request answers 401, the client refreshes once and retries it.

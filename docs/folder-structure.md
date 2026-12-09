@@ -95,7 +95,7 @@ features/home/
     ├── HomeHero.vue              # headline, paragraph, CTAs, then HomeDemo
     ├── HomeDemo.vue              # compact portrait clip + "How it works" pipeline beside it
     ├── HomeWhy.vue               # "Our mission": heading left, figure cards right
-    ├── HomeInside.vue            # "Inside Ishara": HandPoseIllustration + dataset, model, app, interpreters, scope
+    ├── HomeInside.vue            # "Inside Raabta AI": HandPoseIllustration + dataset, model, app, verified note
     ├── HandPoseIllustration.vue  # the hand as connected points (used by HomeInside)
     ├── HomeAudience.vue          # "Who it's for": three cards
     ├── HomeTips.vue              # "Before you start": three tips with icons
@@ -106,7 +106,7 @@ features/home/
 
 #### Example: About
 
-The "About us" page (`/about`, under `PrimaryLayout`) is about the people behind Ishara; how the model works lives on Home (`HomeInside`). Each section is its own component, so a section can change without touching the others. Page copy lives in `constants/aboutContent.ts`.
+The "About us" page (`/about`, under `PrimaryLayout`) is about the people behind Raabta AI; how the model works lives on Home (`HomeInside`). Each section is its own component, so a section can change without touching the others. Page copy lives in `constants/aboutContent.ts`.
 
 ```
 features/about/
@@ -115,7 +115,7 @@ features/about/
 ├── data/team.json                  # the people on the page, in display order (supervisor first)
 ├── constants/aboutContent.ts       # copy: typed TEAM from data/team.json, acknowledgements
 └── components/
-    ├── AboutHero.vue               # "The people behind Ishara.": who we are and why, AboutTeam on the right
+    ├── AboutHero.vue               # "The people behind Raabta AI.": who we are and why, AboutTeam on the right
     ├── AboutTeam.vue               # stacked cards in team.json order; the supervisor's in the primary colour
     ├── AboutThanks.vue             # "Acknowledgements": four cards in two rows of two
     └── AboutCta.vue                # "See it for yourself." band
