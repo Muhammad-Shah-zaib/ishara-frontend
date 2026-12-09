@@ -4,7 +4,7 @@ import { PROJECT_PARTS } from '@/core/constants/project'
 import HandPoseIllustration from '../HandPoseIllustration/HandPoseIllustration.vue'
 </script>
 
-<!-- What Ishara is made of: the hand the model sees, then dataset, model and app. -->
+<!-- What Raabta AI is made of: the hand the model sees, then dataset, model and app. -->
 <template>
   <section id="inside" class="section-y scroll-mt-4 border-y border-outline bg-surface-card">
     <div class="container-page">

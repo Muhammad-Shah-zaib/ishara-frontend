@@ -1,6 +1,6 @@
 # Project Documentation
 
-Documentation for the Ishara frontend: architecture, setup and development guidelines.
+Documentation for the Raabta AI frontend: architecture, setup and development guidelines.
 
 ## Index
 

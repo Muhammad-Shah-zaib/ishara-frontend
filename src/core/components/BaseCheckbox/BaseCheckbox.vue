@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 
-/** A checkbox in the Ishara style. Use with v-model; the label goes in the default slot. */
+/** A checkbox in the Raabta AI style. Use with v-model; the label goes in the default slot. */
 const checked = defineModel<boolean>({ default: false })
 </script>
 

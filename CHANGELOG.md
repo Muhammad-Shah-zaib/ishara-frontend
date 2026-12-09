@@ -2,6 +2,11 @@
 
 Raabta AI has one version for the whole app: the frontend and the backend always share the same number. When either repo changes for a release, bump `version` in both `package.json` files to the same value and add an entry to both changelogs (a repo with no changes notes that). The version is for our records only and is not shown in the app.
 
+## 1.1.0 (2026-12-09)
+
+- Repo renamed to `raabta-ai-frontend`; the site now deploys to `/var/www/raabta-ai-frontend` and is built against `raabta-ai-app.duckdns.org`.
+- Every remaining Ishara name in code comments, docs, tests and templates is now Raabta AI.
+
 ## 1.0.0 (2026-12-09)
 
 - Renamed the app to Raabta AI (logo, tab title, page copy, transcript file name).

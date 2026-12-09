@@ -1,4 +1,4 @@
-// The three parts of the project, shown in the "Inside Ishara" section on the home page.
+// The three parts of the project, shown in the "Inside Raabta AI" section on the home page.
 export const PROJECT_PARTS = [
   {
     title: 'A PSL dataset',

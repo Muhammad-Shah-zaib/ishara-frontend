@@ -4,7 +4,7 @@ import { APP_NAME } from '@/core/constants/app'
 import AppLogo from './AppLogo.vue'
 
 describe('AppLogo', () => {
-  it('shows the "i" mark next to the ishara wordmark', () => {
+  it('shows the "i" mark next to the wordmark', () => {
     const wrapper = mount(AppLogo)
 
     expect(wrapper.find('svg').exists()).toBe(true)
