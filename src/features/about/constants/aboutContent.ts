@@ -1,5 +1,6 @@
 // Copy for the About page.
 
+import { APP_NAME } from '@/core/constants/app'
 import team from '../data/team.json'
 
 export interface TeamMember {
@@ -33,6 +34,6 @@ export const ACKNOWLEDGEMENTS = [
   },
   {
     title: 'NUST H-12, Islamabad',
-    text: 'For supporting Raabta AI as our final year project.',
+    text: `For supporting ${APP_NAME} as our final year project.`,
   },
 ]

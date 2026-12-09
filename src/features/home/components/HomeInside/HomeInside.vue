@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { APP_NAME } from '@/core/constants/app'
 import { PROJECT_PARTS } from '@/core/constants/project'
 import HandPoseIllustration from '../HandPoseIllustration/HandPoseIllustration.vue'
 </script>
@@ -7,7 +8,7 @@ import HandPoseIllustration from '../HandPoseIllustration/HandPoseIllustration.v
 <template>
   <section id="inside" class="section-y scroll-mt-4 border-y border-outline bg-surface-card">
     <div class="container-page">
-      <p class="text-eyebrow">Inside Raabta AI</p>
+      <p class="text-eyebrow">Inside {{ APP_NAME }}</p>
       <h2 class="text-section-title mt-6 max-w-[16ch]">Our own dataset, our own model.</h2>
 
       <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-20">

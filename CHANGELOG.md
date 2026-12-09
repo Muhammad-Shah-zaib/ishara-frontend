@@ -1,6 +1,6 @@
 # Changelog
 
-Version numbers for our own records. They are not shown in the app. The version lives in `package.json`.
+Raabta AI has one version for the whole app: the frontend and the backend always share the same number. When either repo changes for a release, bump `version` in both `package.json` files to the same value and add an entry to both changelogs (a repo with no changes notes that). The version is for our records only and is not shown in the app.
 
 ## 1.0.0 (2026-12-09)
 
@@ -10,3 +10,4 @@ Version numbers for our own records. They are not shown in the app. The version 
 - Home: the dataset note now only says it is verified by professional signers; removed the signer count, clip numbers and scope note.
 - Home: the "About the project" button is now "About us".
 - About: acknowledgements no longer name the interpreters' company or the number of signers.
+- The app name now comes from one constant, `APP_NAME` in `src/core/constants/app.ts` (also fills the tab title through `vite.config.ts`). Never hardcode the name.

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppLogo from '@/core/components/AppLogo/AppLogo.vue'
-import { APP_TAGLINE } from '@/core/constants/app'
+import { APP_NAME, APP_TAGLINE } from '@/core/constants/app'
 import { FOOTER_LINKS } from '@/core/constants/navigation'
 import { useSessionStore } from '@/core/stores/sessionStore'
 
@@ -20,7 +20,7 @@ const links = computed(() => [
       class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="flex flex-col gap-2">
-        <RouterLink to="/home" aria-label="Raabta AI home" class="self-start">
+        <RouterLink to="/home" :aria-label="`${APP_NAME} home`" class="self-start">
           <AppLogo on-primary />
         </RouterLink>
         <p class="text-small text-footer-text">{{ APP_TAGLINE }}</p>

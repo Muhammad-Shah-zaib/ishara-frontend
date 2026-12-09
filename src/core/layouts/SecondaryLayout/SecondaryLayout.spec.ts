@@ -1,6 +1,6 @@
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { APP_TAGLINE } from '@/core/constants/app'
+import { APP_NAME, APP_TAGLINE } from '@/core/constants/app'
 import SecondaryLayout from './SecondaryLayout.vue'
 
 describe('SecondaryLayout', () => {
@@ -13,7 +13,7 @@ describe('SecondaryLayout', () => {
   it('renders the wordmark header without navigation', () => {
     const wrapper = mountLayout()
 
-    expect(wrapper.find('header').text()).toContain('Raabta AI')
+    expect(wrapper.find('header').text()).toContain(APP_NAME)
     expect(wrapper.find('header nav').exists()).toBe(false)
   })
 

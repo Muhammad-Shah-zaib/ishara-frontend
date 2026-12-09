@@ -1,10 +1,12 @@
 // Copy for the home page sections that only Home uses.
 
+import { APP_NAME } from '@/core/constants/app'
+
 export const TIPS = [
   {
     icon: 'mdi:account-box-outline',
     title: 'Keep your upper body in frame',
-    text: 'Raabta AI reads your hands, face and body together, so step back until all three are on screen.',
+    text: `${APP_NAME} reads your hands, face and body together, so step back until all three are on screen.`,
   },
   {
     icon: 'mdi:white-balance-sunny',

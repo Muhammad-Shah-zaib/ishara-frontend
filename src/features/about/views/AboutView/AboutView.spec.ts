@@ -1,12 +1,13 @@
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { APP_NAME } from '@/core/constants/app'
 import AboutView from './AboutView.vue'
 
 describe('AboutView', () => {
   const wrapper = mount(AboutView, { global: { stubs: { RouterLink: RouterLinkStub } } })
 
   it('opens with the hero headline', () => {
-    expect(wrapper.find('h1').text()).toBe('The people behind Raabta AI.')
+    expect(wrapper.find('h1').text()).toBe(`The people behind ${APP_NAME}.`)
   })
 
   it('is about the people: the team in the hero, then thanks', () => {

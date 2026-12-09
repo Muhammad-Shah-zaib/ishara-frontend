@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router'
 import AppLogo from '@/core/components/AppLogo/AppLogo.vue'
 import UserMenu from '@/core/components/UserMenu/UserMenu.vue'
+import { APP_NAME } from '@/core/constants/app'
 import { useSessionStore } from '@/core/stores/sessionStore'
 
 /**
@@ -15,7 +16,7 @@ const session = useSessionStore()
   <!-- Phones: logo mark on the left, Translate and the menu on the right.
        Wider: three columns, logo | Translate (centred) | Log in or user menu. -->
   <header class="container-page flex items-center gap-4 py-4 sm:grid sm:grid-cols-[1fr_auto_1fr]">
-    <RouterLink to="/home" aria-label="Raabta AI home" class="justify-self-start">
+    <RouterLink to="/home" :aria-label="`${APP_NAME} home`" class="justify-self-start">
       <AppLogo compact />
     </RouterLink>
 
