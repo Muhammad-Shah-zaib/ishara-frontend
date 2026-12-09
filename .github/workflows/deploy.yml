@@ -25,7 +25,7 @@ jobs:
           npm run build
         env:
           # Same domain as the site: Caddy sends /auth, /users and /translate/ws to the backend.
-          VITE_API_URL: https://ishara-ai-app.duckdns.org
+          VITE_API_URL: https://raabta-ai-app.duckdns.org
 
       - name: Set up SSH
         run: |
